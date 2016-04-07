@@ -8,6 +8,8 @@ This wiki will contain all supplemental documentation for the cpic-annotator rep
 
 A group of developers is gathering at Stanford University on April 11, 2016 to kick-start development of this annotation project. Here's some info that could be of use.
 
+One part of this project will [call alleles for CPIC genes](Genes-to-Call).
+
 ### Communications
 
 [A slack team](https://cpic-hackathon.slack.com/) has been created for coders to keep in contact while developing the code.

@@ -24,6 +24,7 @@ Any questions or concerns can be sent to [feedback@pharmgkb.org](mailto:feedback
 * [CPIC Site](https://cpicpgx.org)
 * [CPIC Guideline Publications](https://cpicpgx.org/publications/)
 * [List of annotated CPIC guidelines](https://www.pharmgkb.org/view/dosing-guidelines.do?source=CPIC)
+* [CPIC Translation Data repo](https://github.com/PharmGKB/cpic-data)
 * [JSON-formatted CPIC guidelines (.zip file)](https://www.pharmgkb.org/download.do?objId=dosingGuidelines.json.zip&dlCls=common)
 * [Genes with Haplotype Definitions](https://www.pharmgkb.org/search/browse.action?browseKey=haplotypeGenes)
 

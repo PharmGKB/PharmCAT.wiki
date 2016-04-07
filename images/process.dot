@@ -1,0 +1,21 @@
+// an example command to generate an image from this: dot -T svg -O process.dot
+digraph CPIC
+{
+  hf[label="Haplotype Definitions"];
+  v[label="Genome data (VCF)"];
+  hc[label="Haplotype Calling",color=red];
+  dga[label="Dosing Guideline Annotations"];
+  r[label="Reporting"];
+  rd[label="diplotype"];
+  rf[label="functional status"];
+  rm[label="status/warning messages"];
+  rg[label="specific annotations"];
+  v->hc;
+  hf->hc;
+  hc->r;
+  dga->r;
+  r -> rd [style=dotted, arrowType="none"];
+  r -> rf [style=dotted, arrowType=none];
+  r -> rm [style=dotted, arrowType=none];
+  r -> rg [style=dotted, arrowType=none];
+}

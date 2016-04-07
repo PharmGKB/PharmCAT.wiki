@@ -2,7 +2,7 @@
 
 This wiki will contain all supplemental documentation for the cpic-annotator repo.
 
-![process diagram](images/process.dot.png)
+![process diagram](images/process.svg)
 
 ## 2016 Hackathon
 

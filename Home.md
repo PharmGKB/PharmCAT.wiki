@@ -30,4 +30,4 @@ Any questions or concerns can be sent to [feedback@pharmgkb.org](mailto:feedback
 
 ## How-To Guides
 
-* [Converting CPIC guideline grc38 positions to grc37.5](How-To-Map-Assemblies)
+* [Converting CPIC guideline grc38 positions to grc37](How-To-Map-Assemblies)

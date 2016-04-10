@@ -16,3 +16,7 @@ _The following genes will **not** be called in this round._
 
 * G6PD
 * HLA-B
+
+## Allele Translations
+
+The allele translations for these genes can be found in the [cpic-data repo](https://github.com/PharmGKB/cpic-data).

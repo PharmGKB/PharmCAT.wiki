@@ -1,22 +1,20 @@
-# Welcome to the cpic-annotator wiki!
+This wiki will contain all supplemental documentation for the PharmCAT repo.
 
-This wiki will contain all supplemental documentation for the cpic-annotator repo.
+## General Structure
 
 ![process diagram](wiki/images/Process.png)
 
-## 2016 Hackathon
 
-A group of developers is gathering at Stanford University on April 11, 2016 to kick-start development of this annotation project. Here's some info that could be of use.
+## Starting Points
 
-We will be following [common conventions and definitions](Conventions-and-Definitions) during this process. If these require further consideration please bring it up with the group.
+* [Common conventions and definitions](Conventions-and-Definitions)
+* [Genes to Call](Genes-to-Call).
 
-One part of this project will [call alleles for CPIC genes](Genes-to-Call).
 
-### Communications
+### Contributing
 
-[A slack team](https://cpic-hackathon.slack.com/) has been created for coders to keep in contact while developing the code.
+Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
 
-Any questions or concerns can be sent to [feedback@pharmgkb.org](mailto:feedback@pharmgkb.org).
 
 
 ## Important Links & Data

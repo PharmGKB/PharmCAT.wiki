@@ -13,7 +13,11 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 
 ### Contributing
 
-Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
+* [Tooling](Tooling.md)
+* [Java Coding Conventions](Java-Coding-Conventions.md)
+* [How to git](How-To-Git.md)
+
+Join us in the [PharmCAT Slack](https://pharmcat-dev.slack.com/).
 
 
 

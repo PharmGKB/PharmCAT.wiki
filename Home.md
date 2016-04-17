@@ -34,3 +34,8 @@ Join us in the [PharmCAT Slack](https://pharmcat-dev.slack.com/).
 ## How-To Guides
 
 * [Converting CPIC guideline grc38 positions to grc37](How-To-Map-Assemblies)
+
+
+## Meow
+
+![haplocat](wiki/images/haplocat.png)

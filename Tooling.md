@@ -8,9 +8,19 @@ We are agnostic about the tools you use, but here are some tips on getting start
 
 ## Eclipse
 
-Please make sure you install and use the [EditorConfig plugin](http://editorconfig.org/#download).
+#### Setting Up
 
-You should also change default output folder (`/bin`) to `/build/eclipse`.  Check out this [StackOverflow](http://stackoverflow.com/questions/3191693/how-do-i-change-a-java-projects-bin-folder-in-eclipse) on how to do so.
+After checking out the project, on the command line, run:
+
+```commandline
+> ./gradlew eclipse
+```
+
+This will generate the Eclipse project files for you.
+
+You should now be able to open up the project in Eclipse.
+
+Please make sure you install and use the [EditorConfig plugin](http://editorconfig.org/#download).
 
 
 

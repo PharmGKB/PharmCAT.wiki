@@ -5,7 +5,16 @@ Recommended reading: [Java For Small Teams](https://www.gitbook.com/book/ncrcoe/
 
 We mainly follow [Google's Java style](https://google-styleguide.googlecode.com/svn/trunk/javaguide.html) guide.
 
-Here's an example of the style:
+#### Key Points
+
+Formatting:
+
+* Spaces, not tabs.
+* Block indentation is 2 spaces.
+* K&R style
+* Braces are not optional
+
+Example:
 
 ```java
 public String doSomething(String str, Iterator itr) throws Exception {
@@ -25,9 +34,6 @@ public String doSomething(String str, Iterator itr) throws Exception {
 
 > **Not Optional:** Make sure you put braces ({}) around all conditionals (i.e. if, else, while, for, etc.), no matter how short. This makes it much harder to make any scoping mistakes.
 
-
-### Key Points
-
 Naming Conventions:
 
 * For class names, use upper camel case.
@@ -37,7 +43,7 @@ Naming Conventions:
 * Public static final variables should be in all caps.
 * One variable per declaration (e.g. no `int a, b;`)
 
-Imports:
+Import order:
 
 1. `java` imports
 1. `javax` imports

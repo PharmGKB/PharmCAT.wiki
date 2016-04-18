@@ -10,6 +10,8 @@ We are agnostic about the tools you use, but here are some tips on getting start
 
 Please make sure you install and use the [EditorConfig plugin](http://editorconfig.org/#download).
 
+You should also change default output folder (`/bin`) to `/build/eclipse`.  Check out this [StackOverflow](http://stackoverflow.com/questions/3191693/how-do-i-change-a-java-projects-bin-folder-in-eclipse) on how to do so.
+
 
 
 ## IntelliJ IDEA

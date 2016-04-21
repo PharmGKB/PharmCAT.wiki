@@ -2,7 +2,7 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 
 ## General Structure
 
-![process diagram](wiki/images/Process.png)
+![process diagram](wiki/images/flowchart.png)
 
 
 ## Starting Points

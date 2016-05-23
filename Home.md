@@ -4,6 +4,8 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 
 ![process diagram](wiki/images/flowchart.png)
 
+* [VCF Requirements](VCF-Requirements)
+
 
 ## Starting Points
 

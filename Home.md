@@ -5,7 +5,7 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 ![process diagram](wiki/images/flowchart.png)
 
 * [VCF Requirements](VCF-Requirements)
-
+* [Running the Haplotyper](Running-the-Haplotyper)
 
 ## Starting Points
 

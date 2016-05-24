@@ -1,7 +1,20 @@
+## Building
+
+If you checked out the repo, run:
+
+```commandline
+> ./gradlew shadowJar
+```
+
+This will build a fat jar in `build/libs`.
+
+
+## Running
+
 From the command line:
 
 ```commandline
-> java org.pharmgkb.pharmcat.haplotype.Haplotyper -in <definition_dir> -vcf <vcf_file> -html <html_file>
+> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.haplotype.Haplotyper -d <definition_dir> -vcf <vcf_file> -html <html_file>
 ```
 
 Where:
@@ -10,6 +23,9 @@ Where:
 * `vcf_file` is the VCF file to call
 * `html_file` is the HTML file to write the results to
 
-You latest allele definitions for the `Haplotyper` can be found at https://github.com/PharmGKB/cpic-data/tree/master/generatedDefinitions.
+
+## Inputs
+
+The latest allele definitions for the `Haplotyper` can be found at https://github.com/PharmGKB/cpic-data/tree/master/generatedDefinitions.
 
 You can grab a zip of the entire `cpic-data` repository at https://github.com/PharmGKB/cpic-data/releases.  Download and uncompress the archive and point `definition_dir` to the `generatedDefinitions` subdirectory from the archive.

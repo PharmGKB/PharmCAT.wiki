@@ -9,7 +9,6 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 
 ## Starting Points
 
-* [Common conventions and definitions](Conventions-and-Definitions)
 * [Genes to Call](Genes-to-Call).
 
 

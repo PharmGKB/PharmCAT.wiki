@@ -14,7 +14,7 @@ This will build a fat jar in `build/libs`.
 From the command line:
 
 ```commandline
-> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.haplotype.Haplotyper -d <definition_dir> -vcf <vcf_file> -html <html_file>
+> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.haplotype.NamedAlleleMatcher -d <definition_dir> -vcf <vcf_file> -html <html_file>
 ```
 
 Where:
@@ -26,6 +26,6 @@ Where:
 
 ## Inputs
 
-The latest allele definitions for the `Haplotyper` can be found at https://github.com/PharmGKB/cpic-data/tree/master/generatedDefinitions.
+The latest allele definitions for the `NamedAlleleMatcher` can be found at https://github.com/PharmGKB/cpic-data/tree/master/generatedDefinitions.
 
 You can grab a zip of the entire `cpic-data` repository at https://github.com/PharmGKB/cpic-data/releases.  Download and uncompress the archive and point `definition_dir` to the `generatedDefinitions` subdirectory from the archive.

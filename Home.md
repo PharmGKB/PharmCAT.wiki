@@ -5,6 +5,7 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 ![process diagram](wiki/images/flowchart.png)
 
 * [VCF Requirements](VCF-Requirements)
+* [Preparing the VCF Files](Preparing-VCF-Files)
 * [Running the NamedAlleleMatcher](Running-the-NamedAlleleMatcher)
 
 ## Starting Points

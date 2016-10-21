@@ -27,7 +27,7 @@ PharmCAT expects to find deletions as the `REF="ATCT" ALT="."`, rather than `REF
 
 #### Insertions
 
-??
+PharmCAT expects to find insertions as `REF="A" ALT="ATCT"`.  Simple insertions should not need updating.
 
 #### Repeats
 

@@ -14,10 +14,9 @@ The following is our current best practices for solving each of these issues.
 
 ### Alignment to hg38:
 PharmCAT requires vcf files aligned to grc38. Liftover can be problematic, due to ambiguity in positions, and also the fact that many tools won't update the genotype. For instance, if you use [CrossMap](http://crossmap.sourceforge.net/) it will update the position and reference nucleotides, however if the reference in now the same as alternate it will remove the variant from the file.  Likewise, [NCBI Remap](http://crossmap.sourceforge.net/) will not update genotypes, so even if the updated position means the variant should be called as 0/0 if will not be updated from 1/1.  Presently there are only a few positions where this matters, but this will need to be very carefully checked.  See the bottom of this page for information on how to solve this using remap and the experimental vcf checker.  Currently we recommend aligning to grc38 from the very beginning - for example see our [pharmacogenomics NGS pipeline](https://github.com/PharmGKB/pgkb-ngs-pipeline).  NB - we have discovered another issue with NCBI remap, which is that some of the alternates can be lost following remap.  For instance: 
-Pre Liftover:
-2	234668879	rs57191451	CAT	C,CATAT,CATATAT	0/3
-Post Liftover:
-2	233760233	rs57191451	CAT	CATAT,CATATAT	0/3
+
+Pre Liftover: 2	234668879	rs57191451	CAT	C,CATAT,CATATAT	0/3
+Post Liftover:2	233760233	rs57191451	CAT	CATAT,CATATAT	0/3
 
 We currently do not have a fix for this (NCBI have been contacted), so again you will have to check these sites carefully by hand.
 

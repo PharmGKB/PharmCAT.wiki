@@ -19,7 +19,7 @@ From the command line:
 
 Where:
 
-* `definition_dir` is the directory where all the definitions are in
+* `definition_dir` is the directory containing all the allele definition JSON files
 * `vcf_file` is the VCF file to call
 * `html_file` is the HTML file to write the results to
 

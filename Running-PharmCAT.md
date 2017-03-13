@@ -25,6 +25,7 @@ Where:
  * __-f__ `<output_name>` = _optional_, a name to use for output files (e.g. `<output_name>.html`)
  * __-l__ `<alleles_dir>` = _optional_, a directory containing allele definitions to use _instead of_ the default packaged allele definitions
  * __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
+ * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
 
 
 ## Inputs

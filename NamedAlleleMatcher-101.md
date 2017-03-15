@@ -1,7 +1,7 @@
 The basic process:
 
 1. Read in all named allele definitions from the gene definition table.
-   Each gene has a reference allele defined by the first definition row in the table (eg. *1).  By default, any non-reference named allele that does not contain a base call for a given position (eg. blank spots in the definition table) will default to the reference row's base call.
+   Each gene has a reference allele defined by the first definition row in the table (eg. _*1_).  By default, any non-reference named allele that does not contain a base call for a given position (eg. blank spots in the definition table) will default to the reference row's base call.
 2. Read in sample data (VCF file), ignoring positions that are not used in the gene definition tables.
 3. For each gene:
     1. If data is unphased, generate all possible combinations of genotypes for the positions of interest.
@@ -26,7 +26,7 @@ Take a look at this sample named allele definition:
 | *4  |     | T   | C   | G   |     | 3     |
 | *5  |     |     | C   |     | T   | 2     |
 
-Since named allele definition is based on 5 positions, and _*2_ only has 2 positions defined, it gets a score of 2 while _*1_ will get a score of 5.<sup>[3](#notes)</sup>
+Since gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 2 positions defined and gets a score of 2. <sup>[3](#notes)</sup>
 
 A diplotype's score is the combined score of it's component named alleles.  A _*1_/_*2_ from the example above would have a score of 7.
 

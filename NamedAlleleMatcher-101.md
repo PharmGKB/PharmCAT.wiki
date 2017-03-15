@@ -24,7 +24,7 @@ Take a look at this sample gene definition table:
 | *2  | T   | T   |     |     |     | 2     |
 | *3  |     |     |     | A   |     | 1     |
 | *4  |     | T   | C   | G   |     | 3     |
-| *5  |     |     | C   |     | T   | 2     |
+| *5  | T   |     |     |     |     | 1     |
 
 Since the gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 2 positions defined and gets a score of 2. <sup>[3](#notes)</sup>
 
@@ -46,7 +46,7 @@ Using the named allele definition in the example above, and the following (unpha
 | --- | --- | --- | --- | --- |
 | C/T | C/T | T/T | G/A | A/A |
 
-Given the potential permutations of those genotypes, will match _*1_, _*2_, and _*3_.
+Given the potential permutations of those genotypes, will match _*1_, _*2_, _*3_, and *5.
 
 From that, plausible diplotypes are:
 
@@ -54,9 +54,14 @@ From that, plausible diplotypes are:
 | --------- | --------- |
 | *1/*2     | 5 + 2 = 7 |
 | *1/*3     | 5 + 1 = 6 |
+| *1/*5     | 5 + 1 = 6 |
 | *2/*3     | 2 + 1 = 3 |
+| *3/*5     | 1 + 1 = 2 |
 
 Which results in _*1_/_*2_ being returned.
+
+Note that _*2_/_*5_ is not a plausible diplotype because one chromosome must have a `C` and the other must have a `T` at position rs1.  They can't both be `T`.
+
 
 #### Missing rs4
 
@@ -66,7 +71,9 @@ If the sample data did not have any information on rs4, then the results would b
 | --------- | --------- |
 | *1/*2     | 4 + 2 = 6 |
 | *1/*3     | 4 + 1 = 5 |
+| *1/*5     | 4 + 1 = 5 |
 | *2/*3     | 2 + 1 = 3 |
+| *3/*5     | 1 + 1 = 2 |
 
 
 #### Missing rs2
@@ -77,9 +84,11 @@ If the sample data did not have any information on rs2, then the results would b
 | --------- | --------- |
 | *1/*2     | 4 + 1 = 5 |
 | *1/*3     | 4 + 1 = 5 |
+| *1/*5     | 4 + 1 = 5 |
 | *2/*3     | 2 + 1 = 3 |
+| *3/*5     | 1 + 1 = 2 |
 
-As such, both _*1_/_*2_ and _*1_/_*3_ would be returned.
+As such, _*1_/_*2_, _*1_/_*3_ and _*1_/_*5_ would be returned.
 
 
 ### Notes

@@ -29,7 +29,7 @@ Where:
 * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
 
 
-Please make sure the VCF file complies with PharmCAT's [VCF requirements](VCF-Requirements).
+:warning: Please make sure the VCF file complies with PharmCAT's [VCF requirements](VCF-Requirements).
 
 
 

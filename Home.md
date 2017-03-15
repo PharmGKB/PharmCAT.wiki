@@ -1,5 +1,3 @@
-This wiki will contain all supplemental documentation for the PharmCAT repo.
-
 ## Running PharmCAT
 
 * [Running PharmCAT](Running-PharmCAT)

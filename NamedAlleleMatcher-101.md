@@ -7,7 +7,7 @@ The basic process:
     1. If data is unphased, generate all possible combinations of genotypes for the positions of interest.
     2. Attempt to match each combination to a named allele.<sup>[1](#notes)</sup>
     3. If there are matches, and data is unphased, try to build diplotypes by making sure that the genotype combinations are possible.
-    4. If diplotypes can be found, they are scored and only the top-scoring diplotypes are returned.<sup>[2](#notes)</sup>
+    4. If diplotypes can be found, they are scored and only the top-scoring diplotype(s) is returned.<sup>[2](#notes)</sup>
 
 
 

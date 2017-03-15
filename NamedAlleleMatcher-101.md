@@ -22,7 +22,7 @@ Take a look at this sample gene definition table:
 | --- | --- | --- | --- | --- | --- | ----- |
 | *1  | C   | C   | T   | G   | A   | 5     |
 | *2  | T   | T   |     | A   |     | 3     |
-| *3  |     |     |     | A   | A   | 2     |
+| *3  | T   |     |     | A   |     | 2     |
 | *4  |     | T   | C   |     |     | 2     |
 | *5  | T   |     |     |     |     | 1     |
 
@@ -70,10 +70,10 @@ If the sample data did not have any information on rs4, then the results would b
 | Diplotype | Score     |
 | --------- | --------- |
 | *1/*2     | 4 + 3 = 7 |
-| *1/*3     | 4 + 1 = 5 |
+| *1/*3     | 4 + 2 = 6 |
 | *1/*5     | 4 + 1 = 5 |
-| *2/*3     | 3 + 1 = 4 |
-| *3/*5     | 1 + 1 = 2 |
+| *2/*3     | 3 + 2 = 5 |
+| *3/*5     | 2 + 1 = 3 |
 
 
 #### Missing rs2

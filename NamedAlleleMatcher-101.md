@@ -14,7 +14,7 @@ The basic process:
 
 ### Scoring
 
-Each named allele is given a score based on the number of variant positions used to define the allele.  This means that the reference allele will always have the maximum score.
+Each named allele is given a score based on the number of variant positions used to define the allele (non-blank cells in that row).  This means that the reference allele will always have the maximum score because all positions are defined for that allele.
 
 Take a look at this sample named allele definition:
 

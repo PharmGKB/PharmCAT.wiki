@@ -14,18 +14,18 @@ This will build a fat jar in `build/libs`.
 From the command line:
 
 ```commandline
-> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.haplotype.NamedAlleleMatcher -d <definition_dir> -vcf <vcf_file> -html <html_file>
+> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.haplotype.NamedAlleleMatcher -vcf <vcf_file> -html <html_file>
 ```
 
 Where:
 
-* `definition_dir` is the directory containing all the allele definition JSON files
-* `vcf_file` is the VCF file to call
-* `html_file` is the HTML file to write the results to
+* __-vcf__ `<sample_file>` = __required__, sample VCF file
+* __-html__ `<html_file>` = __optional__, the HTML file to write the results to
+* __-json__ `<json_file>` = __optional__, the JSON file to write the results to
 
 
-## Inputs
+#### Custom Data
 
-The latest allele definitions for the `NamedAlleleMatcher` can be found at https://github.com/PharmGKB/cpic-data/tree/master/generatedDefinitions.
+PharmCAT includes the raw data it relies on.  However, you can change this by using the following arguments:
 
-You can grab a zip of the entire `cpic-data` repository at https://github.com/PharmGKB/cpic-data/releases.  Download and uncompress the archive and point `definition_dir` to the `generatedDefinitions` subdirectory from the archive.
+* __-d__ `<definitions_dir>` = _optional_, a directory containing allele definitions to use instead of the default packaged allele definitions

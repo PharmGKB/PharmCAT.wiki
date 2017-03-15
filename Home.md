@@ -6,6 +6,7 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 
 * [VCF Requirements](VCF-Requirements)
 * [Preparing the VCF Files](Preparing-VCF-Files)
+* [NamedAlleleMatcher 101](NamedAlleleMatcher-101)
 * [Running PharmCAT](Running-PharmCAT)
 * [Running the NamedAlleleMatcher](Running-the-NamedAlleleMatcher)
 * [Running the Reporter](Running-the-Reporter)
@@ -20,6 +21,7 @@ This wiki will contain all supplemental documentation for the PharmCAT repo.
 * [Tooling](Tooling)
 * [Java Coding Conventions](Java-Coding-Conventions)
 * [How to Git](How-To-Git)
+* [Building PharmCAT](Building-PharmCAT)
 
 Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
 

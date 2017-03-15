@@ -14,20 +14,22 @@ This will build a fat jar in `build/libs`.
 From the command line:
 
 ```commandline
-> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.reporter.Reporter -d <annotations_dir> -c <call_file> -e <exceptions_file> -a <astrolabe_file> -o <output_html>
+> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.reporter.Reporter -c <call_file> -a <astrolabe_file> -o <output_html>
 ```
 
 Where:
 
- * __-d__ `<annotations_dir>` = directory containing JSON files of dosing guidelines
- * __-c__ `<call_file>` = gene call result JSON file from the `NamedAlleleMatcher`
- * __-e__ `<exceptions_file>` = exceptions TSV file (pull from Google sheets)
- * __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
- * __-o__ `<output_html>` = file path to write HTML result to
+* __-c__ `<call_file>` = __required__, JSON result file from the `NamedAlleleMatcher`
+* __-o__ `<output_html>` = __required__, file path to write HTML result to
+* __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
 
 
-## Inputs
+#### Custom Data
 
-The latest dosing guideline definitions for the `annotations_dir` parameter can be found at https://www.pharmgkb.org/downloads as `dosingGuidelines.json.zip`.
+PharmCAT includes the raw data it relies on.  However, you can change this by using the following arguments:
 
-The `exceptions_file` is pulled in by the `DefinitionsManager` class in this repo.
+* __-g__ `<guidelines_dir>` = _optional_, directory containing JSON files of dosing guidelines instead of the default packaged guidelines
+
+The latest version of the dosing guideline annotations can be [downloaded from PharmGKB](https://www.pharmgkb.org/downloads).
+
+Direct link: https://api.pharmgkb.org/v1/download/file/data/dosingGuidelines.json.zip?ref=pharmcat.

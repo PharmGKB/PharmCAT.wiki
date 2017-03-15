@@ -14,20 +14,25 @@ This will build a fat jar in `build/libs`.
 From the command line:
 
 ```commandline
-> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.PharmCAT -s <sample_file> -n <guideline_annotations_dir> -o <output_dir>
+> java -jar build/libs/pharmcat-*-all.jar -vcf <sample_file> -o <output_dir>
 ```
 
 Where:
 
- * __-s__ `<sample_file>` = __required__, sample VCF file
- * __-n__ `<annotations_dir>` = __required__, directory containing JSON files of dosing guidelines
- * __-o__ `<output_dir>` = __required__, diretory path to write result files to
- * __-f__ `<output_name>` = _optional_, a name to use for output files (e.g. `<output_name>.html`)
- * __-l__ `<alleles_dir>` = _optional_, a directory containing allele definitions to use _instead of_ the default packaged allele definitions
- * __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
- * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
+* __-vcf__ `<sample_file>` = __required__, sample VCF file
+* __-o__ `<output_dir>` = __required__, diretory path to write result files to
+* __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)
+* __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
+* __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
 
 
-## Inputs
+#### Custom Data
 
-The latest dosing guideline definitions for the `annotations_dir` parameter can be found at [https://www.pharmgkb.org/downloads](https://www.pharmgkb.org/downloads) as `dosingGuidelines.json.zip`.
+PharmCAT includes the raw data it relies on.  However, you can change this by using the following arguments:
+
+* __-g__ `<guidelines_dir>` = _optional_, directory containing JSON files of dosing guidelines instead of the default packaged guidelines
+* __-na__ `<definitions_dir>` = _optional_, a directory containing allele definitions to use instead of the default packaged allele definitions
+
+The latest version of the dosing guideline annotations can be [downloaded from PharmGKB](https://www.pharmgkb.org/downloads).
+
+Direct link: https://api.pharmgkb.org/v1/download/file/data/dosingGuidelines.json.zip?ref=pharmcat.

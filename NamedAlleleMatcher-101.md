@@ -40,7 +40,7 @@ This is the only reason the score for a diplotype might be different between two
 
 ### Example
 
-Using the named allele definition in the example above, and the following (unphased) sample data:
+Using the gene definition table in the example above, and the following (unphased) sample data:
 
 | rs1 | rs2 | rs3 | rs4 | rs5 |
 | --- | --- | --- | --- | --- |

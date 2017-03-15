@@ -22,7 +22,7 @@ Take a look at this sample gene definition table:
 | --- | --- | --- | --- | --- | --- | ----- |
 | *1  | C   | C   | T   | G   | A   | 5     |
 | *2  | T   | T   |     | A   |     | 3     |
-| *3  |     |     |     | A   | G   | 2     |
+| *3  |     |     |     | A   | A   | 2     |
 | *4  |     | T   | C   |     |     | 2     |
 | *5  | T   |     |     |     |     | 1     |
 
@@ -44,7 +44,7 @@ Using the gene definition table in the example above, and the following (unphase
 
 | rs1 | rs2 | rs3 | rs4 | rs5 |
 | --- | --- | --- | --- | --- |
-| C/T | C/T | T/T | A/G | A/G |
+| C/T | C/T | T/T | A/G | A/A |
 
 Given the potential permutations of those genotypes, will match _*1_, _*2_, _*3_, and *5.
 

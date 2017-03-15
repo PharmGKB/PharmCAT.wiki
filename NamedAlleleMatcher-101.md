@@ -1,7 +1,7 @@
 The basic process:
 
-1. Read in named allele definitions.
-   Each named allele definition has a reference allele.  By default, any non-reference named allele that does not define a genotype for a given position will default to the reference value.
+1. Read in all named allele definitions from the gene definition table.
+   Each gene has a reference allele defined by the first definition row in the table (eg. *1).  By default, any non-reference named allele that does not contain a base call for a given position will default to the reference row's base call value.
 2. Read in sample data (VCF file), ignoring positions that are not used in the named allele definitions.
 3. For each named allele definition (i.e. gene):
     1. If data is unphased, generate all possible combinations of genotypes for the positions of interest.

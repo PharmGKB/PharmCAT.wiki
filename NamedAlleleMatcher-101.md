@@ -16,7 +16,7 @@ The basic process:
 
 Each named allele is given a score based on the number alleles that have been defined.  This means that the reference allele will always have the maximum score.  For example, if a named allele definition is based on 5 positions, and _*2_ only has 2 positions defined, it gets a score of 2 while _*1_ will get a score of 5.<sup>[3](#notes)</sup>
 
-A diplotype's score is the combined score of it's component named alleles.  A _*1/*2_ from the example above would have a score of 7.
+A diplotype's score is the combined score of it's component named alleles.  A _*1_/_*2_ from the example above would have a score of 7.
 
 
 ### Missing Positions
@@ -50,11 +50,11 @@ From that, plausible diplotypes are:
 
 | Diplotype | Score     |
 | --------- | --------- |
-| _*1/*2_   | 5 + 2 = 7 |
-| _*1/*3_   | 5 + 1 = 6 |
-| _*2/*3_   | 2 + 1 = 3 |
+| *1/*2     | 5 + 2 = 7 |
+| *1/*3     | 5 + 1 = 6 |
+| *2/*3     | 2 + 1 = 3 |
 
-Which results in _*1/*2_ being returned.
+Which results in _*1_/_*2_ being returned.
 
 #### Missing rs4
 
@@ -62,9 +62,9 @@ If the sample data did not have any information on rs4, then the results would b
 
 | Diplotype | Score     |
 | --------- | --------- |
-| _*1/*2_   | 4 + 2 = 6 |
-| _*1/*3_   | 4 + 1 = 5 |
-| _*2/*3_   | 2 + 1 = 3 |
+| *1/*2     | 4 + 2 = 6 |
+| *1/*3     | 4 + 1 = 5 |
+| *2/*3     | 2 + 1 = 3 |
 
 
 #### Missing rs2
@@ -73,18 +73,17 @@ If the sample data did not have any information on rs2, then the results would b
 
 | Diplotype | Score     |
 | --------- | --------- |
-| _*1/*2_   | 4 + 1 = 5 |
-| _*1/*3_   | 4 + 1 = 5 |
-| _*2/*3_   | 2 + 1 = 3 |
+| *1/*2     | 4 + 1 = 5 |
+| *1/*3     | 4 + 1 = 5 |
+| *2/*3     | 2 + 1 = 3 |
 
-As such, both _*1/*2_ and _*1/*3_ would be returned.
+As such, both _*1_/_*2_ and _*1_/_*3_ would be returned.
 
 
-### Notes:
+### Notes
 
-<sup>1</sup>:  If sample data is not phased and we do not assume the reference for missing positions in the definition, it is possible to have multiple matches for a single named allele.
+__1__:  If sample data is not phased and we do not assume the reference for missing positions in the definition, it is possible to have multiple matches for a single named allele.
 
-<sup>2</sup>: This behavior can be modified to return all potential diplotype matches.
+__2__: This behavior can be modified to return all potential diplotype matches.
 
-<sup>3</sup>: This score is the same irregardless of whether we assume the reference for missing positions.
-
+__3__: This score is the same irregardless of whether we assume the reference for missing positions.

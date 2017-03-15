@@ -14,7 +14,19 @@ The basic process:
 
 ### Scoring
 
-Each named allele is given a score based on the number alleles that have been defined.  This means that the reference allele will always have the maximum score.  For example, if a named allele definition is based on 5 positions, and _*2_ only has 2 positions defined, it gets a score of 2 while _*1_ will get a score of 5.<sup>[3](#notes)</sup>
+Each named allele is given a score based on the number alleles that have been defined.  This means that the reference allele will always have the maximum score.
+
+Take a look at this sample named allele definition:
+
+|     | rs1 | rs2 | rs3 | rs4 | rs5 | score |
+| --- | --- | --- | --- | --- | --- | ----- |
+| *1  | C   | C   | T   | G   | A   | 5     |
+| *2  | T   | T   |     |     |     | 2     |
+| *3  |     |     |     | A   |     | 1     |
+| *4  |     | T   | C   | G   |     | 3     |
+| *5  |     |     | C   |     | T   | 2     |
+
+Since named allele definition is based on 5 positions, and _*2_ only has 2 positions defined, it gets a score of 2 while _*1_ will get a score of 5.<sup>[3](#notes)</sup>
 
 A diplotype's score is the combined score of it's component named alleles.  A _*1_/_*2_ from the example above would have a score of 7.
 
@@ -28,17 +40,7 @@ This is the only reason the score for a diplotype might be different between two
 
 ### Example
 
-Given the following named allele definition:
-
-|     | rs1 | rs2 | rs3 | rs4 | rs5 | score |
-| --- | --- | --- | --- | --- | --- | ----- |
-| *1  | C   | C   | T   | G   | A   | 5     |
-| *2  | T   | T   |     |     |     | 2     |
-| *3  |     |     |     | A   |     | 1     |
-| *4  |     | T   | C   | G   |     | 3     |
-| *5  |     |     | C   |     | T   | 2     |
-
-And the following (unphased) sample data:
+Using the named allele definition in the example above, and the following (unphased) sample data:
 
 | rs1 | rs2 | rs3 | rs4 | rs5 |
 | --- | --- | --- | --- | --- |

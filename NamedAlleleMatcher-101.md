@@ -21,14 +21,14 @@ Take a look at this sample gene definition table:
 |     | rs1 | rs2 | rs3 | rs4 | rs5 | score |
 | --- | --- | --- | --- | --- | --- | ----- |
 | *1  | C   | C   | T   | G   | A   | 5     |
-| *2  | T   | T   |     |     |     | 2     |
-| *3  |     |     |     | A   |     | 1     |
-| *4  |     | T   | C   | G   |     | 3     |
+| *2  | T   | T   |     | G   |     | 3     |
+| *3  |     |     |     | A   | G   | 2     |
+| *4  |     | T   | C   |     |     | 2     |
 | *5  | T   |     |     |     |     | 1     |
 
-Since the gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 2 positions defined and gets a score of 2. <sup>[3](#notes)</sup>
+Since the gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 3 positions defined and gets a score of 3. <sup>[3](#notes)</sup>
 
-A diplotype's score is the combined score of its component named alleles.  A _*1_/_*2_ from the example above would have a score of 7.
+A diplotype's score is the combined score of its component named alleles.  A _*1_/_*2_ from the example above would have a score of 8.
 
 
 ### Missing Positions
@@ -44,7 +44,7 @@ Using the gene definition table in the example above, and the following (unphase
 
 | rs1 | rs2 | rs3 | rs4 | rs5 |
 | --- | --- | --- | --- | --- |
-| C/T | C/T | T/T | G/A | A/A |
+| C/T | C/T | T/T | A/G | A/G |
 
 Given the potential permutations of those genotypes, will match _*1_, _*2_, _*3_, and *5.
 
@@ -52,27 +52,27 @@ From that, plausible diplotypes are:
 
 | Diplotype | Score     |
 | --------- | --------- |
-| *1/*2     | 5 + 2 = 7 |
-| *1/*3     | 5 + 1 = 6 |
+| *1/*2     | 5 + 3 = 8 |
+| *1/*3     | 5 + 2 = 7 |
 | *1/*5     | 5 + 1 = 6 |
-| *2/*3     | 2 + 1 = 3 |
-| *3/*5     | 1 + 1 = 2 |
+| *2/*3     | 3 + 2 = 5 |
+| *3/*5     | 2 + 1 = 3 |
 
 Which results in _*1_/_*2_ being returned.
 
 Note that _*2_/_*5_ is not a plausible diplotype because one chromosome must have a `C` and the other must have a `T` at position rs1.  They can't both be `T`.
 
 
-#### Missing rs4
+#### Missing rs5
 
 If the sample data did not have any information on rs4, then the results would be the same, except the scores would be different:
 
 | Diplotype | Score     |
 | --------- | --------- |
-| *1/*2     | 4 + 2 = 6 |
+| *1/*2     | 4 + 3 = 7 |
 | *1/*3     | 4 + 1 = 5 |
 | *1/*5     | 4 + 1 = 5 |
-| *2/*3     | 2 + 1 = 3 |
+| *2/*3     | 3 + 1 = 4 |
 | *3/*5     | 1 + 1 = 2 |
 
 
@@ -82,13 +82,13 @@ If the sample data did not have any information on rs2, then the results would b
 
 | Diplotype | Score     |
 | --------- | --------- |
-| *1/*2     | 4 + 1 = 5 |
-| *1/*3     | 4 + 1 = 5 |
+| *1/*2     | 4 + 2 = 6 |
+| *1/*3     | 4 + 2 = 6 |
 | *1/*5     | 4 + 1 = 5 |
-| *2/*3     | 2 + 1 = 3 |
-| *3/*5     | 1 + 1 = 2 |
+| *2/*3     | 2 + 2 = 4 |
+| *3/*5     | 2 + 1 = 3 |
 
-As such, _*1_/_*2_, _*1_/_*3_ and _*1_/_*5_ would be returned.
+As such, _*1_/_*2_ and _*1_/_*3_ would be returned.
 
 
 ### Notes

@@ -4,7 +4,7 @@ The basic process:
    Each named allele definition has a reference allele.  By default, any non-reference named allele that does not define a genotype for a given position will default to the reference value.
 2. Read in sample data (VCF file), ignoring positions that are not used in the named allele definitions.
 3. For each named allele definition (i.e. gene):
-    1. If data is unphased, generate all posssible combinations of genotypes for the positions of interest.
+    1. If data is unphased, generate all possible combinations of genotypes for the positions of interest.
     2. Attempt to match each combination to a named allele.<sup>[1](#notes)</sup>
     3. If there are matches, and data is unphased, try to build diplotypes by making sure that the genotype combinations are possible (i.e. must be genotype combinations must be complementary).
     4. If diplotypes can be found, they are scored and only the top-scoring diplotypes are returned.<sup>[2](#notes)</sup>

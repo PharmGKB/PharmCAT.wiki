@@ -1,3 +1,6 @@
+This will run the entire PharmCAT pipeline.
+
+
 ## Building
 
 If you checked out the repo, run:
@@ -24,6 +27,10 @@ Where:
 * __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)
 * __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
 * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
+
+
+Please make sure the VCF file complies with PharmCAT's [VCF requirements](VCF-Requirements).
+
 
 
 #### Custom Data

@@ -1,3 +1,5 @@
+This will run the first half of the PharmCAT pipeline.  The results of the `NamedAlleleMatcher` should be fed to the [`Reporter`](Running-the-Reporter).
+
 ## Building
 
 If you checked out the repo, run:

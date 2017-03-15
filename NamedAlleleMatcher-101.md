@@ -21,7 +21,7 @@ Take a look at this sample gene definition table:
 |     | rs1 | rs2 | rs3 | rs4 | rs5 | score |
 | --- | --- | --- | --- | --- | --- | ----- |
 | *1  | C   | C   | T   | G   | A   | 5     |
-| *2  | T   | T   |     | G   |     | 3     |
+| *2  | T   | T   |     | A   |     | 3     |
 | *3  |     |     |     | A   | G   | 2     |
 | *4  |     | T   | C   |     |     | 2     |
 | *5  | T   |     |     |     |     | 1     |

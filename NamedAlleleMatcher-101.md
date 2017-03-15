@@ -26,7 +26,7 @@ Take a look at this sample named allele definition:
 | *4  |     | T   | C   | G   |     | 3     |
 | *5  |     |     | C   |     | T   | 2     |
 
-Since gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 2 positions defined and gets a score of 2. <sup>[3](#notes)</sup>
+Since the gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 2 positions defined and gets a score of 2. <sup>[3](#notes)</sup>
 
 A diplotype's score is the combined score of it's component named alleles.  A _*1_/_*2_ from the example above would have a score of 7.
 

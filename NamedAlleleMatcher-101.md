@@ -22,9 +22,6 @@ Take a look at this sample gene definition table:
 | --- | --- | --- | --- | --- | --- | ----- |
 | *1  | C   | C   | T   | G   | A   | 5     |
 | *2  | T   | T   |     | A   |     | 3     |
-| *3  | T   |     |     | A   |     | 2     |
-| *4  |     | T   | C   |     |     | 2     |
-| *5  | T   |     |     |     |     | 1     |
 
 Since the gene definition table contains 5 positions, the reference allele, _*1_, gets a score of 5 while _*2_ only has 3 positions defined and gets a score of 3. <sup>[3](#notes)</sup>
 
@@ -38,55 +35,68 @@ If the sample data has missing positions that are required by a named allele def
 This is the only reason the score for a diplotype might be different between two samples.
 
 
-### Example
+### Examples
 
-Using the gene definition table in the example above, and the following (unphased) sample data:
+Using the following gene definition table:
+
+|     | rs1 | rs2 | rs3 | rs4 | rs5 | score |
+| --- | --- | --- | --- | --- | --- | ----- |
+| *1  | C   | C   | T   | G   | A   | 5     |
+| *2  | T   |     |     | A   |     | 2     |
+| *3  |     |     |     | A   |     | 1     |
+| *4  |     | T   |     |     |     | 1     |
+
+And the following (unphased) sample data:
 
 | rs1 | rs2 | rs3 | rs4 | rs5 |
 | --- | --- | --- | --- | --- |
-| C/T | C/T | T/T | A/G | A/A |
+| C/T | C/C | T/T | A/G | A/A |
 
-Given the potential permutations of those genotypes, will match _*1_, _*2_, _*3_, and *5.
+The potential permutations of those genotypes will match _*1_, _*2_, and _*3_.
 
 From that, plausible diplotypes are:
 
 | Diplotype | Score     |
 | --------- | --------- |
-| *1/*2     | 5 + 3 = 8 |
-| *1/*3     | 5 + 2 = 7 |
-| *1/*5     | 5 + 1 = 6 |
-| *2/*3     | 3 + 2 = 5 |
-| *3/*5     | 2 + 1 = 3 |
+| *1/*2     | 5 + 2 = 7 |
+| *2/*3     | 2 + 1 = 3 |
 
 Which results in _*1_/_*2_ being returned.
 
-Note that _*2_/_*5_ is not a plausible diplotype because one chromosome must have a `C` and the other must have a `T` at position rs1.  They can't both be `T`.
+Note that _*1_/_*3_ is not a plausible diplotype because one chromosome must have a `C` and the other must have a `T` at position rs1.  They can't both be `C`.
 
 
 #### Missing rs5
 
-If the sample data did not have any information on rs4, then the results would be the same, except the scores would be different:
+If we use the same gene definition table as the example above and the following (unphased) sample data, _with no data available for rs5_:
 
-| Diplotype | Score     |
-| --------- | --------- |
-| *1/*2     | 4 + 3 = 7 |
-| *1/*3     | 4 + 2 = 6 |
-| *1/*5     | 4 + 1 = 5 |
-| *2/*3     | 3 + 2 = 5 |
-| *3/*5     | 2 + 1 = 3 |
+| rs1 | rs2 | rs3 | rs4 | rs5 |
+| --- | --- | --- | --- | --- |
+| C/T | C/C | T/T |     | A/A |
 
-
-#### Missing rs2
-
-If the sample data did not have any information on rs2, then the results would be different:
+The results would be the same, except the scores would be different:
 
 | Diplotype | Score     |
 | --------- | --------- |
 | *1/*2     | 4 + 2 = 6 |
-| *1/*3     | 4 + 2 = 6 |
-| *1/*5     | 4 + 1 = 5 |
+| *2/*3     | 2 + 1 = 3 |
+
+
+#### Missing rs1
+
+If we use the same gene definition table as the example above and the following (unphased) sample data, _with no data available for rs1_:
+
+| rs1 | rs2 | rs3 | rs4 | rs5 |
+| --- | --- | --- | --- | --- |
+|     | C/C | T/T | A/G | A/A |
+
+Then the results would be different:
+
+| Diplotype | Score     |
+| --------- | --------- |
+| *1/*2     | 4 + 1 = 6 |
+| *1/*3     | 4 + 1 = 6 |
 | *2/*3     | 2 + 2 = 4 |
-| *3/*5     | 2 + 1 = 3 |
 
 As such, _*1_/_*2_ and _*1_/_*3_ would be returned.
 

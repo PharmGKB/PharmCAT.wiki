@@ -72,7 +72,7 @@ If we use the same gene definition table as the example above and the following 
 
 | rs1 | rs2 | rs3 | rs4 | rs5 |
 | --- | --- | --- | --- | --- |
-| C/T | C/C | T/T |     | A/A |
+| C/T | C/C | T/T | A/G |     |
 
 The results would be the same, except the scores would be different:
 

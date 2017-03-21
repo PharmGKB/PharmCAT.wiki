@@ -59,11 +59,10 @@ From that, plausible diplotypes are:
 | Diplotype | Score     |
 | --------- | --------- |
 | *1/*2     | 5 + 2 = 7 |
-| *2/*3     | 2 + 1 = 3 |
 
 Which results in _*1_/_*2_ being returned.
 
-Note that _*1_/_*3_ is not a plausible diplotype because one chromosome must have a `C` and the other must have a `T` at position rs1.  They can't both be `C`.
+Note that _*1_/_*3_ is not a plausible diplotype because one chromosome must have a `C` and the other must have a `T` at position rs1.  They can't both be `C`.  Similarly, _*2_/_*3_ is not a plausible diplotype either because it cannot be homozygous at rs4.
 
 
 #### Missing rs5
@@ -79,7 +78,6 @@ The results would be the same, except the scores would be different:
 | Diplotype | Score     |
 | --------- | --------- |
 | *1/*2     | 4 + 2 = 6 |
-| *2/*3     | 2 + 1 = 3 |
 
 
 #### Missing rs1
@@ -96,7 +94,6 @@ Then the results would be different:
 | --------- | --------- |
 | *1/*2     | 4 + 1 = 6 |
 | *1/*3     | 4 + 1 = 6 |
-| *2/*3     | 2 + 2 = 4 |
 
 As such, _*1_/_*2_ and _*1_/_*3_ would be returned.
 

@@ -1,5 +1,9 @@
 This will run the entire PharmCAT pipeline.
 
+## Requirements
+
+You will need [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html). This was developed and run on the official Oracle JDK.
+
 
 ## Building
 

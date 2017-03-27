@@ -4,6 +4,7 @@
 * [Running the NamedAlleleMatcher](Running-the-NamedAlleleMatcher)
 * [Running the Reporter](Running-the-Reporter)
 
+PharmCAT requires [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
 ## Documentation
 

@@ -1,5 +1,10 @@
 This will run the first half of the PharmCAT pipeline.  The results of the `NamedAlleleMatcher` should be fed to the [`Reporter`](Running-the-Reporter).
 
+## Requirements
+
+You will need [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html). This was developed and run on the official Oracle JDK.
+
+
 ## Building
 
 If you checked out the repo, run:

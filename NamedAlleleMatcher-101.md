@@ -45,6 +45,7 @@ Using the following gene definition table:
 | *2  | T   |     |     | A   |     | 2     |
 | *3  |     |     |     | A   |     | 1     |
 | *4  |     | T   |     |     |     | 1     |
+| *5  | T   | T   |     |     |     | 1     |
 
 And the following (unphased) sample data:
 
@@ -52,13 +53,14 @@ And the following (unphased) sample data:
 | --- | --- | --- | --- | --- |
 | C/T | C/C | T/T | A/G | A/A |
 
-The potential permutations of those genotypes will match _*1_, _*2_, and _*3_.
+The potential permutations of those genotypes will match _*1_, _*2_, _*3_ and _*5_.
 
 From that, plausible diplotypes are:
 
 | Diplotype | Score     |
 | --------- | --------- |
 | *1/*2     | 5 + 2 = 7 |
+| *1/*5     | 5 + 1 = 6 |
 
 Which results in _*1_/_*2_ being returned.
 
@@ -78,6 +80,7 @@ The results would be the same, except the scores would be different:
 | Diplotype | Score     |
 | --------- | --------- |
 | *1/*2     | 4 + 2 = 6 |
+| *1/*5     | 4 + 1 = 5 |
 
 
 #### Missing rs1

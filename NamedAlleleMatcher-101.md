@@ -100,6 +100,8 @@ Then the results would be different:
 
 As such, _*1_/_*2_ and _*1_/_*3_ would be returned.
 
+Note that *5 could never be matched in this scenario because it's definining allele is missing.
+
 
 ### Notes
 

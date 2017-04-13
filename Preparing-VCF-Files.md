@@ -52,37 +52,21 @@ Variant representation is an on-going problem in NGS (for instance see: https://
     chr7    117548628    .    G    .    .    PASS    CFTR:Reference,CFTR:5T    GT    0/0
     chr7    117548628    .    G(T)7A    G(T)5A    .    PASS    CFTR:5T    GT    0/0
 
-Different NGS pipelines, the ways files are created (for instance if a multisample file is split), and post-processing software tools all lead to these differences.   As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. PharmCAT expects to find deletions as the ref="ATCT"  alt=".", rather than ref="A" alt=".".  Therefore you will need to replace all the deletions within in the file. If the ref is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string. The following update.sh uses VIM on the command line to make the required changes. You will need to visually check each line.  If the genotype is not 0/0, or there is another variant present, you will need to edit MANUALLY the file to match what PharmCAT expects. Currently we are still exploring the diversity of possible values in the indels and repeat regions. If you see something unusual please message us.
-    
-### Vcf checker and command line script for standard VCFs:
-There is currently a highly experimental application within PharmCAT that will check and prepare your grc38 vcf file, including checking the genotyping of liftovers (via NCBI Remap only), chromosome naming, and indel representation.  It is an interactive command line tool, as we are still unsure of what to expect at the indel sites.  If you see an unusual deletion or repeat you may still need to edit the vcf by hand using a text editor.  The tool can be run the following way after preparing the [shadowJar](Running-the-NamedAlleleMatcher):
+Different NGS pipelines, the ways files are created (for instance if a multisample file is split), and post-processing software tools all lead to these differences.   As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. PharmCAT expects to find deletions as the ref="ATCT"  alt=".", rather than ref="A" alt=".".  Therefore you will need to replace all the deletions within in the file. If the ref is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string.  We are currently experimenting with using vcf-merge to do this by matching the PharmCAT positions (in the form of a VCF file) with the input VCF:
 
-    java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.VcfChecker -d <definition_dir>  -i  <input vcf> -o <output.vcf>  -g hg38 -p
+    vcf-merge sample.vcf pgx.vcf.gz > output.vcf
 
-It can also be run using the following bash script. Note it adds missing positions as star one grc38 reference calls; we also heavily recommend you *don't do this*, but add the missing positions from the real data. However this script in conjunction with the vcf checker tool can be used as a starting point for automating analysis of a 'typical' VCF file.
+ 
+ pgx.vcf.gz can be obtained from PharmCAT using the following command:
+ 
 
-    #!/usr/bin/env bash
-    # Use: ./prepare.sh input.vcf.gz  
+    java -cp /PharmCAT/build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.ExtractPositions  -g hg38 -d /PharmCAT/src/main/resources/org/pharmgkb/pharmcat/definition/alleles/  -o pgx.vcf
+ 
+    bgzip -c pgx.vcf  > pgx.vcf.gz && tabix -p vcf pgx.vcf.gz
+ 
+ 
+You will need to check the output file manually to make sure the correct substitutions have been made. Currently we are still exploring the diversity of possible values in the indels and repeat regions. If you see something unusual please message us.
     
-    # Convert to grc38 using ncbi remap - http://www.ncbi.nlm.nih.gov/genome/tools/remap/docs/api
-    # This will add UPDATE_REF to the info field updated positions, that can be used by VcfChecker to flip the genotypes (as this is not done automatically).
-    # perl remap_api.pl --mode asm-asm --from GCF_000001405.25 --dest GCF_000001405.26 --annotation input.vcf --annot_out extract-grc38.vcf
-    
-    file=$1
-    # use bcftools to split a multipart vcf if present - https://samtools.github.io/bcftools/bcftools.html
-    for sample in `bcftools view -h $file | grep "^#CHROM" | cut -f10-`; do
-        echo $sample
-        bcftools view -I -s $sample $file > ${file/.vcf*/.$sample.vcf}
-       
-       # using a perl one liner to fix chr file starting   
-       echo "fixing chr"
-       perl -pe '/^((?!^chr).)*$/ && s/^([^#])/chr$1/gsi' ${file/.vcf*/.$sample.vcf}  > ${file/.vcf*/.$sample.grc38.chr.vcf}
-       
-       # PharmCAT Does not look at the filter field. If you want to exclude non-PASS variants use below:
-       #    # perl -pe '/^((?!PASS).)*$/ && /^((?!0\/0).)*$/ && /^((?!0\|0).)*$/ && s/[0-9][\/|][0-9]/0|0/' ${file/.vcf*/.$sample.grc38.chr.vcf} > ${file/.vcf*/.$sample.grc38.chr.vcf}
-    
-       # VcfChecker can then be used to check for missing positions, match up the indels, and check for liftover flips
+### Docker VCF Pre-processor:
+There is currently an experimental docker script within the PharmCAT preprocessor that will check and prepare your grc38 vcf file by carrying out chromosome renaming, adding missing calls as reference (which we heavily advise you don't do in production), and indel representation.  See the  ReadMe.md in preprocessor folder for details. The prepare.sh would also be a good starting point for developing your own PharmCAT data preparation scripts. 
 
-       echo "Run PharmCAT vcf check.  Missing positions added as reference calls"
-       java -cp pharmcat-**-all.jar org.pharmgkb.pharmcat.definition.VcfChecker -d generatedDefinitions/  -i ${file/.vcf*/.$sample.grc38.chr.vcf}  -o ${file/.vcf*/.$sample.grc38.clean.vcf}  -g hg38 -p -m   
-    done

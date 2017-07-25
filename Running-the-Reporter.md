@@ -38,5 +38,3 @@ PharmCAT includes the raw data it relies on.  However, you can change this by us
 * __-g__ `<guidelines_dir>` = _optional_, directory containing JSON files of dosing guidelines instead of the default packaged guidelines
 
 The latest version of the dosing guideline annotations can be [downloaded from PharmGKB](https://www.pharmgkb.org/downloads).
-
-Direct link: https://api.pharmgkb.org/v1/download/file/data/dosingGuidelines.json.zip?ref=pharmcat.

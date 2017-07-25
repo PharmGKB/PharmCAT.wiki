@@ -45,5 +45,3 @@ PharmCAT includes the raw data it relies on.  However, you can change this by us
 * __-na__ `<definitions_dir>` = _optional_, a directory containing allele definitions to use instead of the default packaged allele definitions
 
 The latest version of the dosing guideline annotations can be [downloaded from PharmGKB](https://www.pharmgkb.org/downloads).
-
-Direct link: https://api.pharmgkb.org/v1/download/file/data/dosingGuidelines.json.zip?ref=pharmcat.

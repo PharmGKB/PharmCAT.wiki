@@ -1,3 +1,15 @@
+## Java
+
+The PharmCAT application is written in Java and was developed and tested in Oracle Java SE 8. PharmCAT is not guaranteed to work with other versions or implementations of Java.
+
+You will need to install the current Java SE JDK 8 to build PharmCAT.
+
+
+## Gradle
+
+You will also need to have [Gradle](https://gradle.org) installed to compile PharmCAT.
+
+
 ## Development
 
 To update the data PharmCAT relies on:

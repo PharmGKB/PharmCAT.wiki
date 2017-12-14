@@ -2,7 +2,9 @@ This will run the entire PharmCAT pipeline.
 
 ## Requirements
 
-You will need [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html). This was developed and run on the official Oracle JDK.
+You will need [Java 1.8](http://www.oracle.com/technetwork/java/javase/downloads/index.html). This was developed and run on the official Oracle JDK.
+
+You will also need to have [Gradle](https://gradle.org) installed to compile PharmCAT.
 
 
 ## Building
@@ -14,6 +16,8 @@ If you checked out the repo, run:
 ```
 
 This will build a fat jar in `build/libs`.
+
+For more information on building PharmCAT, check [Building PharmCAT](Building-PharmCAT).
 
 
 ## Running

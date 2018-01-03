@@ -23,6 +23,9 @@ To run this successfully, you will need to have `pharmcat.properties` in your ho
 * `google.user` - a Google user id (e-mail) with access to the data
 * `google.key` - the private key for the Google user with access to the data
 
+These must be valid credentials to a [Google Service Account](https://developers.google.com/identity/protocols/OAuth2ServiceAccount) with permission to access the raw data.
+
+Non-developers can download the latest version of the data on the [Releases page](https://github.com/PharmGKB/PharmCAT/releases).
 
 
 ## Releasing

@@ -3,7 +3,7 @@
 The requirements for the VCF input file for PharmCAT are described in the VCF [requirement doc](VCF-Requirements). To summarize, for a VCF file to work with PharmCAT the following issues must be addressed: 
 
 * Must be aligned to grc38 
-* 'chr' must be used as chromosome identifiers
+* 'chr' must be used in chromosome identifiers (e.g. `chr17` instead of `17`)
 * All positions are needed, even if 0/0 or ./.
 * The filter "PASS" tag is not considered so all variants are used
 * Variant representation format must match the CPIC definitions

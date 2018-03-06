@@ -28,6 +28,8 @@ From the command line:
 > java -jar build/libs/pharmcat-*-all.jar -vcf <sample_file> -o <output_dir>
 ```
 
+_note:_ the `*` is not literal above, it's used in place of whatever version of PharmCAT you want to run. For example, a specific version could be [pharmcat-0.2.0-all.jar](https://github.com/PharmGKB/PharmCAT/releases/tag/v0.2.0).
+
 Where:
 
 * __-vcf__ `<sample_file>` = __required__, sample VCF file

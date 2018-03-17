@@ -60,7 +60,7 @@ Different NGS pipelines, the ways files are created (for instance if a multisamp
  pgx.vcf.gz can be obtained from PharmCAT using the following command:
  
 
-    java -cp /PharmCAT/build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.ExtractPositions  -g hg38 -d /PharmCAT/src/main/resources/org/pharmgkb/pharmcat/definition/alleles/  -o pgx.vcf
+    java -cp pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.ExtractPositions -o pgx.vcf
  
     bgzip -c pgx.vcf  > pgx.vcf.gz && tabix -p vcf pgx.vcf.gz
  

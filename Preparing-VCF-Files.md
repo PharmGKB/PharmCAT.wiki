@@ -61,7 +61,9 @@ Different NGS pipelines, the ways files are created (for instance if a multisamp
  
 
     java -cp pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.ExtractPositions -o pgx.vcf
- 
+    awk '$4 != "."' pgx.vcf > pgx_filtered.vcf
+    bgzip pgx_filtered.vcf && tabix -p vcf pgx_filtered.vcf.gz
+    bcftools sort -o pgx_sorted_filtered.vcf.gz -O z filtered_pgx.vcf.gz && tabix -p vcf pgx_sorted_filtered.vcf.gz
     bgzip -c pgx.vcf  > pgx.vcf.gz && tabix -p vcf pgx.vcf.gz
  
  
@@ -69,4 +71,3 @@ You will need to check the output file manually to make sure the correct substit
     
 ### Docker VCF Pre-processor:
 There is currently an experimental docker script within the PharmCAT preprocessor that will check and prepare your grc38 vcf file by carrying out chromosome renaming, adding missing calls as reference (which we heavily advise you don't do in production), and indel representation.  See the  ReadMe.md in preprocessor folder for details. The prepare.sh would also be a good starting point for developing your own PharmCAT data preparation scripts. 
-

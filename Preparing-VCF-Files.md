@@ -61,11 +61,8 @@ Different NGS pipelines, the ways files are created (for instance if a multisamp
  
 
     java -cp pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.ExtractPositions -o pgx.vcf
-    awk '$4 != "."' pgx.vcf > pgx_filtered.vcf
-    bgzip pgx_filtered.vcf && tabix -p vcf pgx_filtered.vcf.gz
-    bcftools sort -o pgx_sorted_filtered.vcf.gz -O z filtered_pgx.vcf.gz && tabix -p vcf pgx_sorted_filtered.vcf.gz
-    bgzip -c pgx.vcf  > pgx.vcf.gz && tabix -p vcf pgx.vcf.gz
- 
+    bgzip pgx.vcf && tabix -p vcf pgx.vcf.gz
+    bcftools sort -o pgx_sorted.vcf.gz -O z pgx.vcf.gz && tabix -p vcf pgx_sorted.vcf.gz
  
 You will need to check the output file manually to make sure the correct substitutions have been made. Currently we are still exploring the diversity of possible values in the indels and repeat regions. If you see something unusual please message us.
     

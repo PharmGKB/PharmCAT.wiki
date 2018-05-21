@@ -1,10 +1,13 @@
 ## Running PharmCAT
 
+PharmCAT requires [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+
 * [Running PharmCAT](Running-PharmCAT)
+
+for more technical detail about running the individual parts
+
 * [Running the NamedAlleleMatcher](Running-the-NamedAlleleMatcher)
 * [Running the Reporter](Running-the-Reporter)
-
-PharmCAT requires [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
 ## Documentation
 
@@ -17,6 +20,8 @@ PharmCAT requires [Java 1.8 or newer](http://www.oracle.com/technetwork/java/jav
 
 
 ## Contributing
+
+This section is only applicable to those wanting to contribute to the PharmCAT codebase.
 
 * [Tooling](Tooling)
 * [Java Coding Conventions](Java-Coding-Conventions)
@@ -32,11 +37,6 @@ Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
 * [CPIC Guideline Publications](https://cpicpgx.org/publications/)
 * [List of annotated CPIC guidelines](https://www.pharmgkb.org/view/dosing-guidelines.do?source=CPIC)
 * [Genes with Haplotype Definitions](https://www.pharmgkb.org/search/browse.action?browseKey=haplotypeGenes)
-
-
-## How-To Guides
-
-* [Converting CPIC guideline grc38 positions to grc37](How-To-Map-Assemblies)
 
 
 ## Meow

@@ -1,34 +1,48 @@
-We expect the incoming VCF files to have the following properties:
+## General Requirements
 
-* Build version must be specified in VCF metadata (using the `assembly` key in the `contig` header)
-* Build version must be `b38` (i.e. `GRCh38`)
-* The `CHROM` field must be in the format `chr##`
-* All positions must be provided.  If a required position is missing, it is assumed that the position could not be called.
-* Should only have data for a single sample.  If it's a multi-sample VCF file, only the first sample is used.
-* The `QUAL` and `FILTER` columns are not read or interpreted. Any data lines in the file can be used. It is left to the user to remove data not meeting quality criteria *before* using it in PharmCAT.
+PharmCAT expects the incoming VCF files to follow the [official VCF spec](https://samtools.github.io/hts-specs/VCFv4.3.pdf).
+
+In addition, PharmCAT expects incoming VCF to have the following properties:
+
+1. Build version must be aligned to the __GRCh38 assembly__ (i.e. `b38`, `hg38`, etc.)
+1. __Any position not in the input VCF is assumed to be a "no call"__. Missing positions will _not_ be interpreted as reference. You must specify all positions in the input VCF that you want to be considered.
+1. The `CHROM` field must be in the format __chr##__
+1. The `QUAL` and `FILTER` columns are __not interpreted__. It is left to the user to remove data not meeting quality criteria _before_ passing it to PharmCAT.
+1. Should only have data for a __single sample__.  If it's a multi-sample VCF file, __only the first sample is used__.
 
 
-## Standardizing variant representation
+## Insertions & Deletions
 
-Variant representation is an on-going problem in NGS (for instance see: https://macarthurlab.org/2014/04/28/converting-genetic-variants-to-their-minimal-representation/).  The following VCF lines all describe the same variant:
+### Deletions
+
+PharmCAT expects deletions to be represented with an "anchoring" base at the beginning of the `REF` sequence and then the anchoring base to also appear in the `ALT` sequence. For example, the following shows a deletion of `AGAAATGGAA`:
 
 ```
-chr7    117548628    .    GTTTTTTTA    GTTTTTTTA,GTTTTTA    .    PASS    CFTR:Reference,CFTR:5T    GT    0/0
-chr7    117548628    .    GTT     G    .    PASS    CFTR:Reference,CFTR:5T    GT    0/0
-chr7    117548628    .    G    .    .    PASS    CFTR:Reference,CFTR:5T    GT    0/0
-chr7    117548628    .    G(T)7A    G(T)5A    .    PASS    CFTR:5T    GT    0/0
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE
+chr10	94942212	.	AAGAAATGGAA	A	.	PASS	desired-deletion-format	GT	0/1
 ```
 
-Different NGS pipelines, the ways files are created (for instance if a multi-sample file is split) and post-processing software tools all lead to these differences.  As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. 
+as opposed to the unwanted format:
 
-#### Deletions
+```
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE
+chr10	94942212	.	AGAAATGGAA	.	.	PASS	do-not-want	GT	0/1
+```
 
-PharmCAT expects to find deletions as the `REF="ATCT" ALT="."`, rather than `REF="A" ALT="."`.  Therefore you will need to replace all the deletions within the file. If the REF is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string. 
+If the REF is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string.
 
-#### Insertions
+### Insertions
 
-PharmCAT expects to find insertions as `REF="A" ALT="ATCT"`.  Simple insertions should not need updating.
+Similarly, PharmCAT expects to find insertions with a reference base `REF="A" ALT="ATCT"`. For example, here's an insertion of `A`:
 
-#### Repeats
+```
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE
+chr7	99652770	rs41303343	T	TA	.	PASS	desired-insertion-format	GT	0/1
+```
 
-We are still exploring the diversity of possible values in repeat regions.
+
+## More Information
+
+PharmCAT has an [example VCF file](pharmcat.example.vcf) for you to reference that can be successfully run through PharmCAT.
+
+For more details about fulfilling these requirements for PharmCAT read the [Preparing VCF Files](Preparing-VCF-Files) page.

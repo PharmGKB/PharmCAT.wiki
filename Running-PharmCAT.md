@@ -1,4 +1,4 @@
-This will run the entire PharmCAT pipeline.
+This will run the entire PharmCAT tool.
 
 ## Requirements
 

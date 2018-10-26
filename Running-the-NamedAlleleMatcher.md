@@ -1,4 +1,4 @@
-This will run the first half of the PharmCAT pipeline.  The results of the `NamedAlleleMatcher` should be fed to the [`Reporter`](Running-the-Reporter).
+This will run the first half of the PharmCAT tool.  The results of the `NamedAlleleMatcher` should be fed to the [`Reporter`](Running-the-Reporter).
 
 ## Requirements
 

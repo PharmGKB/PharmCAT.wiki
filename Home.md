@@ -35,8 +35,7 @@ Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
 
 * [CPIC Site](https://cpicpgx.org)
 * [CPIC Guideline Publications](https://cpicpgx.org/publications/)
-* [List of annotated CPIC guidelines](https://www.pharmgkb.org/view/dosing-guidelines.do?source=CPIC)
-* [Genes with Haplotype Definitions](https://www.pharmgkb.org/search/browse.action?browseKey=haplotypeGenes)
+* [List of PharmGKB annotations of CPIC guidelines](https://www.pharmgkb.org/view/dosing-guidelines.do?source=CPIC)
 
 
 ## Meow

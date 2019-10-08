@@ -21,14 +21,14 @@ This will build a fat jar in `build/libs`.
 From the command line:
 
 ```commandline
-> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.reporter.Reporter -c <call_file> -a <astrolabe_file> -o <output_html>
+> java -cp build/libs/pharmcat-*-all.jar org.pharmgkb.pharmcat.reporter.Reporter -c <call_file> -a <outside_call_file> -o <output_html>
 ```
 
 Where:
 
 * __-c__ `<call_file>` = __required__, JSON result file from the `NamedAlleleMatcher`
 * __-o__ `<output_html>` = __required__, file path to write HTML result to
-* __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
+* __-a__ `<outside_call_file>` = _optional_, gene call TSV file from an outside tool
 
 
 #### Custom Data

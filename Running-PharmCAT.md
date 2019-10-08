@@ -35,7 +35,7 @@ Where:
 * __-vcf__ `<sample_file>` = __required__, sample VCF file
 * __-o__ `<output_dir>` = __required__, diretory path to write result files to
 * __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)
-* __-a__ `<astrolabe_file>` = _optional_, gene call TSV file from the Astrolabe tool
+* __-a__ `<outside_call_file>` = _optional_, gene call TSV file from the an outside tool (like Astrolabe)
 * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
 * __-j__ = _optional_, file path to write JSON version of report data to
 

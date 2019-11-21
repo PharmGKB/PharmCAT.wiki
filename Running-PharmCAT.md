@@ -4,18 +4,19 @@ This will run the entire PharmCAT tool.
 
 You will need [Java 1.8](http://www.oracle.com/technetwork/java/javase/downloads/index.html). This was developed and run on the official Oracle JDK.
 
-You will also need to have [Gradle](https://gradle.org) installed to compile PharmCAT.
+You can either build a fresh copy of the Jar file yourself or download a pre-compiled Jar file from our [releases page](https://github.com/PharmGKB/PharmCAT/releases/).
 
+## Building (optional)
 
-## Building
+You will need to have [Gradle](https://gradle.org) installed to compile PharmCAT.
 
-If you checked out the repo, run:
+Checkout the repo and from the base repo directory run:
 
 ```commandline
 > ./gradlew shadowJar
 ```
 
-This will build a fat jar in `build/libs`.
+This will build a "fat" jar with bundled dependencies in `build/libs`. You can use this jar file in the following section.
 
 For more information on building PharmCAT, check [Building PharmCAT](Building-PharmCAT).
 
@@ -25,13 +26,14 @@ For more information on building PharmCAT, check [Building PharmCAT](Building-Ph
 From the command line:
 
 ```commandline
-> java -jar build/libs/pharmcat-*-all.jar -vcf <sample_file> -o <output_dir>
+> java -jar <path_to_jar_file> -vcf <sample_file> -o <output_dir>
 ```
 
 _note:_ the `*` is not literal above, it's used in place of whatever version of PharmCAT you want to run. For example, a specific version could be [pharmcat-0.2.0-all.jar](https://github.com/PharmGKB/PharmCAT/releases/tag/v0.2.0).
 
 Where:
 
+* __-jar__ `<path_to_jar_file>` = __required__, the compiled PharmCAT Jar file
 * __-vcf__ `<sample_file>` = __required__, sample VCF file
 * __-o__ `<output_dir>` = __required__, diretory path to write result files to
 * __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)

@@ -35,10 +35,10 @@ Missing positions can be added by the following way using the GATK 'EMIT_ALL_SIT
 ```
 java -jar GenomeAnalysisTK.jar -T HaplotypeCaller  \
      -R grc38.reference.fasta -I input.bam -o output.vcf \
-     -L pgx.interval.file.list -glm BOTH --output_mode EMIT_ALL_SITES
+     -L pharmcat_intervals.txt -glm BOTH --output_mode EMIT_ALL_SITES
 ```
 
-with the following [pgx.interval.file.list](pgx.interval.file.list).
+The `pharmcat_intervals.txt` file can be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase. This file will also be included in packaged releases on GitHub as well. 
 
 
 ## The filter "PASS" tag is not considered so all variants are used:

@@ -40,7 +40,15 @@ java -jar GenomeAnalysisTK.jar -T HaplotypeCaller  \
      -L pharmcat_intervals.txt -glm BOTH --output_mode EMIT_ALL_SITES
 ```
 
-The `pharmcat_intervals` text file is [included in the PharmCAT release package on GitHub](https://github.com/PharmGKB/PharmCAT/releases). Alternately, the `pharmcat_intervals.txt` file can also be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase. 
+The `pharmcat_intervals` text file is [included in the PharmCAT release package on GitHub](https://github.com/PharmGKB/PharmCAT/releases).
+
+Alternately, the `pharmcat_intervals.txt` file can also be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase.
+
+```shell script
+java -cp build/libs/pharmcat-*-all.jar \
+    org.pharmgkb.pharmcat.definition.ChromosomalIntervals \
+    -o /path/to/output_intervals.txt
+```
 
 
 ## The filter "PASS" tag is not considered so all variants are used:

@@ -26,9 +26,11 @@ perl -pe '/^((?!^chr).)*$/ && s/^([^#])/chr$1/gsi' merged_output.vcf > merged_ou
 ```
 
 
-## All positions needed, even if 0/0 or ./.
+## All allele-defining positions needed, even if 0/0 or ./.
 
-All positions are expected to be present in the file, even if they are 0/0 (reference) or ./. (missing). This is different from a typical vcf file which only usually contains variant sites.
+All positions that are used to define alleles in PharmCAT should be present in the VCF file you want to run through PharmCAT, even if they are 0/0 (reference) or ./. (missing). This is different from a typical vcf file which only usually contains variant sites.
+
+PharmCAT needs this level specificity because reference and missing alleles are interpreted differently by the allele matcher. When positions are missing from the input the tool cannot make assumptions about whether that's because they are reference or missing.  
 
 Missing positions can be added by the following way using the GATK 'EMIT_ALL_SITES', either during the pipeline, or after using:
 
@@ -38,7 +40,7 @@ java -jar GenomeAnalysisTK.jar -T HaplotypeCaller  \
      -L pharmcat_intervals.txt -glm BOTH --output_mode EMIT_ALL_SITES
 ```
 
-The `pharmcat_intervals.txt` file can be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase. This file will also be included in packaged releases on GitHub as well. 
+The `pharmcat_intervals` text file is [included in the PharmCAT release package on GitHub](https://github.com/PharmGKB/PharmCAT/releases). Alternately, the `pharmcat_intervals.txt` file can also be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase. 
 
 
 ## The filter "PASS" tag is not considered so all variants are used:

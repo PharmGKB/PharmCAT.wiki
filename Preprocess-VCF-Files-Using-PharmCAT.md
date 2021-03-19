@@ -40,7 +40,6 @@ To normalize and prepare a VCF file (single or multiple samples) for the PharmCA
 python3 PharmCAT_VCF_Preprocess.py \
 --input_vcf path/compressed_vcf.vcf.gz \
 --ref_seq /path/to/reference/human/genome/sequence/grch38 \
---rename_chrs /path/to/chr_rename_map.txt \
 --ref_pgx_vcf /path/to/pharmcat.v0.7.1.vcf.gz \
 --path_to_bcftools /path/to/executable/bcftools \
 --path_to_tabix /path/to/executable/tabix \
@@ -51,8 +50,6 @@ python3 PharmCAT_VCF_Preprocess.py \
 **Mandatory** input argument:
 * `--input_vcf`  An input VCF file with one or multiple samples from `/path/to/vcf/file`. The input VCF has to be a bgzip compressed VCF file ended with ".vcf.gz".
 - `--ref_pgx_vcf`  A file of PGx core allele defining variants used by the PharmCAT in VCF format from /path/to/ref/pgx/vcf. This file is available from the [PharmCAT GitHub release statement](https://github.com/PharmGKB/PharmCAT/releases) via this [download link](https://github.com/PharmGKB/PharmCAT/releases/download/v0.7.1/pharmcat.v0.7.1.vcf.gz). However, there is currently a minor error in the PharmCAT PGx core allele defining VCF. See **Notes** for how to fix this minor error.
-* `--rename_chrs`  A chromosome renaming file from `/path/to/chr_rename_map.txt`. The file should have two columns, old chr names and new chr names, separated by white spaces. This file is available under the PharmCAT `src/scripts` folder
-
 
 **Optional** input arguments or files
 * `--ref_seq`  The fasta file of [Genome Reference Consortium Human Build 38 patch release 13 (GRCh38.p13)](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39/) from `/path/to/grch38`. The fasta file has to be decompressed and indexed (.fai). These mandatory files will be automatically downloaded (~1GB) from the NIH FTP site to the current working directory if not provided by user (see **Notes** for details).

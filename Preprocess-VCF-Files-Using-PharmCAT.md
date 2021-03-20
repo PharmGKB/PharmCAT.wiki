@@ -9,6 +9,7 @@
 # Overview
 
 The preprocessing steps of VCF files and features of the tool are the following:
+
 1. Automatically download the necessary Human Reference Genome Sequence fasta and index files from the NIH FTP site if files are not provided.
 2. VCF normalization, i.e., a standardization process that turns VCF into a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang)
 3. Reconstruction of multiallelic variant representation format
@@ -30,7 +31,10 @@ To run the tool, you need to download the following bioinformatic tools:
 * [htslib v1.11](http://www.htslib.org/download/)
 
 We assume a working python3 installation with necessary dependencies:
-(TBD)
+* python >= 3.8
+* cyvcf2==0.30.4
+* pandas==1.2.3
+* scikit-allel==1.3.3
 
 ## Command line
 

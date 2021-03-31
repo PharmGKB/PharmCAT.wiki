@@ -18,7 +18,9 @@ We currently do not have a fix for this (NCBI have been contacted), so again you
 
 ### Liftover using the GATK
 
-Here, we offer a GRCh37-toGRCh38 liftover example, which used the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. Due to the length of the example, we host the [example with detailed explanations on the Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). To be noted, this shared example is not meant to be a comprehensive documentation of all liftover issues. Liftover may require additional data cleaning or preparation steps that are specific to your genomic data.
+Here, we offer a GRCh37-toGRCh38 liftover example, which used the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. The GATK LiftoverVcf tool can update genomic coordinates. If the reference allele and alternative allele are swapped in the new genome build for a single nucleotide polymorphism (SNP) locus, the GATK LiftoverVcf can reverse-complement the SNP, update the relevant genotypes (GT), and correct AF-like INFO fields. Due to the length of the example, we host the [example with detailed explanations on the Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). 
+
+To be noted, this shared example is not meant to be a comprehensive documentation of solutions to all liftover issues. Liftover may require additional data cleaning or preparation steps that are specific to your genomic data.
 
 ## PharmCAT expects 'chr' chromosome positions:
 

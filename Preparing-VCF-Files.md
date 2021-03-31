@@ -16,6 +16,9 @@ Post Liftover:2	233760233	rs57191451	CAT	CATAT,CATATAT	0/3
 
 We currently do not have a fix for this (NCBI have been contacted), so again you will have to check these sites carefully by hand.
 
+### Liftover using the GATK
+
+Here, we offer a GRCh37-toGRCh38 liftover example, which used the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. Due to the length of the documentation, we host the [detailed liftover pipeline on the Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). To be noted, this shared example is not meant to be a comprehensive documentation of all liftover issues. Liftover may require additional data cleaning or preparation steps that are specific to your genomic data.
 
 ## PharmCAT expects 'chr' chromosome positions:
 

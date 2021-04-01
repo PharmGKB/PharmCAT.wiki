@@ -42,3 +42,9 @@ To build the PharmCAT fat/uber-jar:
 > gradle shadowJar
 ```
 
+To build VCF file with all positions used to match alleles in PharmCAT and a text file of all intervals where genotypes are read from:
+
+```shell
+> gradle extractPositions
+> gradle extractIntervals
+```

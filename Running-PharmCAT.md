@@ -29,8 +29,6 @@ From the command line:
 > java -jar <path_to_jar_file> -vcf <sample_file> -o <output_dir>
 ```
 
-_note:_ the `*` is not literal above, it's used in place of whatever version of PharmCAT you want to run. For example, a specific version could be [pharmcat-0.2.0-all.jar](https://github.com/PharmGKB/PharmCAT/releases/tag/v0.2.0).
-
 Where:
 
 * __-jar__ `<path_to_jar_file>` = __required__, the compiled PharmCAT Jar file
@@ -39,7 +37,8 @@ Where:
 * __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)
 * __-a__ `<outside_call_file>` = _optional_, gene call TSV file from the an outside tool (like Astrolabe)
 * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
-* __-j__ = _optional_, file path to write JSON version of report data to
+* __-j__ = _optional_, flag to write reporter JSON data (will be `<output_name>.report.json`)
+* __-pj__ = _optional_, flag to write phenotyper JSON data (will be `<output_name>.phenotyper.json`)
 
 
 :warning: Please make sure the VCF file complies with PharmCAT's [VCF requirements](VCF-Requirements).

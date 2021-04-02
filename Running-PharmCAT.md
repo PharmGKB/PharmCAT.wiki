@@ -32,7 +32,7 @@ From the command line:
 Where:
 
 * __-jar__ `<path_to_jar_file>` = __required__, the compiled PharmCAT Jar file
-* __-vcf__ `<sample_file>` = __required__, sample VCF file
+* __-vcf__ `<sample_file>` = __required__, sample VCF file (:warning: Please read [VCF requirements](VCF-Requirements))
 * __-o__ `<output_dir>` = __required__, diretory path to write result files to
 * __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)
 * __-a__ `<outside_call_file>` = _optional_, gene call TSV file from the an outside tool (like Astrolabe)
@@ -41,15 +41,10 @@ Where:
 * __-pj__ = _optional_, flag to write phenotyper JSON data (will be `<output_name>.phenotyper.json`)
 
 
-:warning: Please make sure the VCF file complies with PharmCAT's [VCF requirements](VCF-Requirements).
-
-
-
-#### Custom Data
+### Custom Data
 
 PharmCAT includes the raw data it relies on.  However, you can change this by using the following arguments:
 
-* __-g__ `<guidelines_dir>` = _optional_, directory containing JSON files of dosing guidelines instead of the default packaged guidelines
 * __-na__ `<definitions_dir>` = _optional_, a directory containing allele definitions to use instead of the default packaged allele definitions
 
 The latest version of the dosing guideline annotations can be [downloaded from PharmGKB](https://www.pharmgkb.org/downloads).

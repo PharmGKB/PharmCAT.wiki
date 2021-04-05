@@ -3,11 +3,6 @@
 PharmCAT requires [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
 * [Running PharmCAT](Running-PharmCAT)
-
-for more technical detail about running the individual parts
-
-* [Running the NamedAlleleMatcher](Running-the-NamedAlleleMatcher)
-* [Running the Reporter](Running-the-Reporter)
 * [Frequently Asked Quesions](FAQs)
 
 ## Documentation

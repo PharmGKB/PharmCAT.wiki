@@ -13,7 +13,7 @@ TL;DR:
 
 It relies on the allele definitions to generate all possible combinations of variations that will lead to specific diplotype calls for a single gene.
 
-`/src/scripts/generate_vcf_test_data.sh` iterates through all genes, calling `/src/scripts/test_gen.py` and storing the VCFs in `/testVcf`.  
+`/src/scripts/generate_vcf_test_data.sh` iterates through all genes, calling `/src/scripts/test_gen.py` and storing the VCFs in `/build/testVcf`.  
 
 These VCFs are then run through the `NamedAlleleMatcher` and will pass only if there is an exact, unambiguous match to what the VCF expects.
 

@@ -79,18 +79,8 @@ chr7    117548628    .    G    .    .    PASS    CFTR:5T    GT    0/1
 chr7    117548628    .    G(T)7A    G(T)5A    .    PASS    CFTR:5T    GT    0/1
 ```
 
-Different NGS pipelines, the way files are created (for instance if a multisample file is split), and post-processing software tools all lead to these differences.   As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. PharmCAT expects to find deletions as the ref="ATCT"  alt="A", rather than ref="TCT" alt=".".  Therefore you will need to replace all the deletions within in the file. If the ref is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string.  We are currently experimenting with using [vcf-merge](https://vcftools.github.io/perl_module.html) to do this by matching the PharmCAT positions (in the form of a VCF file) with the input VCF:
+Different NGS pipelines, the way files are created (for instance if a multisample file is split), and post-processing software tools all lead to these differences.  As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. For example, PharmCAT expects to find deletions as the ref="ATCT"  alt="A", rather than ref="TCT" alt=".".  Therefore you will need to replace all the deletions within in the file. If the ref is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string. 
 
-```
-vcf-merge sample.vcf pgx.vcf.gz > output.vcf
-```
+To ease the process of preparing VCF files for PharmCAT, we now provide a [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) that takes care of 1) the aforementioned variant representation format of insertions, deletions, and indels and 2) VCF normalization ([rules of left-alignment and parsimony for VCF variant representation](https://academic.oup.com/bioinformatics/article/31/13/2202/196142)). The preprocessing tool will render VCF variant representation format to PharmCAT's expectations.
 
-pgx.vcf.gz can be obtained from PharmCAT using the following command:
-
-```
-java -cp pharmcat-*-all.jar org.pharmgkb.pharmcat.definition.ExtractPositions -o pgx.vcf
-    bgzip pgx.vcf && tabix -p vcf pgx.vcf.gz
-    bcftools sort -o pgx_sorted.vcf.gz -O z pgx.vcf.gz && tabix -p vcf pgx_sorted.vcf.gz
-```
-
-You will need to check the output file manually to make sure the correct substitutions have been made. Currently we are still exploring the diversity of possible values in the indels and repeat regions. If you see something unusual please message us.
+It is highly recommended that you always check the output files from out preprocessing tool manually to make sure the correct format normalization have been made. 

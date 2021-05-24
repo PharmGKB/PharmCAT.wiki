@@ -1,9 +1,20 @@
 The requirements for the VCF input file for PharmCAT are described in the VCF [requirement doc](VCF-Requirements). This document explores some reasoning behind those requirements and some specific examples of ways to fulfill them.
 
+* [Must be aligned to GRCh38 Assembly](#must-be-aligned-to-grch38-assembly)
+* [Must normalize variant representation](#must-normalize-variant-representation)
+* [Must have all allele-defining positions](#must-have-all-allele-defining-positions)
+* [The `CHROM` field must be in the format __chr##__](#the-chrom-field-must-be-in-the-format-__chr__)
+* [The `QUAL` and `FILTER` columns are __not interpreted__](#the-qual-and-filter-columns-are-__not-interpreted__)  
 
-## Alignment to hg38
 
-PharmCAT requires vcf files aligned to GRCh38. Liftover can be problematic, due to ambiguity in positions, and also the fact that many tools won't update the genotype. For instance, if you use [CrossMap](http://crossmap.sourceforge.net/) it will update the position and reference nucleotides, however if the reference in now the same as alternate it will remove the variant from the file.  Likewise, [NCBI Remap](http://crossmap.sourceforge.net/) will not update genotypes, so even if the updated position means the variant should be called as 0/0 it will not be updated from 1/1.  Presently there are only a few positions where this matters, but this will need to be very carefully checked.  Currently we recommend aligning to grc38 from the very beginning - for example see our [pharmacogenomics NGS pipeline](https://github.com/PharmGKB/pgkb-ngs-pipeline).  
+---
+
+
+## Must be aligned to GRCh38 Assembly
+
+PharmCAT requires vcf files aligned to GRCh38. Liftover can be problematic due to ambiguity in positions. In addition, many tools won't update the genotype. For instance, if you use [CrossMap](http://crossmap.sourceforge.net/) it will update the position and reference nucleotides. However, if the reference is now the same as the alternate, it will remove the variant from the file.  Likewise, [NCBI Remap](http://crossmap.sourceforge.net/) will not update genotypes, so even if the updated position means the variant should now be called as 0/0 it will not be updated from 1/1.  Presently there are only a few positions where this matters, but this will need to be very carefully checked.  
+
+We recommend aligning to GRCh38 from the very beginning - for example see our [pharmacogenomics NGS pipeline](https://github.com/PharmGKB/pgkb-ngs-pipeline).  
 
 
 ### Known issue with remapping
@@ -15,34 +26,25 @@ Pre Liftover: 2	234668879	rs57191451	CAT	C,CATAT,CATATAT	0/3
 Post Liftover:2	233760233	rs57191451	CAT	CATAT,CATATAT	0/3
 ```
 
-We currently do not have a fix for this (NCBI have been contacted), so again you will have to check these sites carefully by hand.
+We currently do not have a fix for this (NCBI has been contacted), so again you will have to check these sites carefully by hand.
 
 
 ### Liftover using the GATK
 
-Here, we offer a GRCh37-toGRCh38 liftover example, which used the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. The GATK LiftoverVcf tool can update genomic coordinates. If the reference allele and alternative allele are swapped in the new genome build for a single nucleotide polymorphism (SNP) locus, the GATK LiftoverVcf can reverse-complement the SNP, update the relevant genotypes (GT), and correct AF-like INFO fields. Due to the length of the example, we host the [example with detailed explanations on the Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). 
+This is a GRCh37-toGRCh38 liftover example which uses the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. The GATK LiftoverVcf tool can update genomic coordinates. If the reference allele and alternate allele are swapped in the new genome build for a single nucleotide polymorphism (SNP) locus, the GATK LiftoverVcf can reverse-complement the SNP, update the relevant genotypes (GT), and correct AF-like INFO fields. Due to the length of the example, we host the [example with detailed explanations on Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). 
 
-To be noted, this shared example is not meant to be a comprehensive documentation of solutions to all liftover issues. Liftover may require additional data cleaning or preparation steps that are specific to your genomic data.
-
-
-## PharmCAT expects 'chr' chromosome positions
-
-PharmCAT expects vcf files to begin with "chr".  If for some reason your reference does not have these they can be updated using the following unix command:
-
-```
-perl -pe '/^((?!^chr).)*$/ && s/^([^#])/chr$1/gsi' merged_output.vcf > merged_output.chrfixed.vcf
-```
+Note: this shared example is not meant to be a comprehensive documentation of solutions to all liftover issues. Liftover may require additional data cleaning or preparation steps that are specific to your genomic data.
 
 
-## All allele-defining positions needed, even if 0/0 or ./.
+## Must have all allele-defining positions
 
-All positions that are used to define alleles in PharmCAT should be present in the VCF file you want to run through PharmCAT, even if they are 0/0 (reference) or ./. (missing). This is different from a typical vcf file which only usually contains variant sites.
+All positions that are used to define alleles in PharmCAT must be present in the VCF file you want to run through PharmCAT, _even if they are 0/0 (reference) or ./. (missing)_. This is different from a typical VCF file which usually only contains variant sites.
 
-PharmCAT needs this level specificity because reference and missing alleles are interpreted differently by the allele matcher. When positions are missing from the input the tool cannot make assumptions about whether that's because they are reference or missing.  
+PharmCAT needs this level specificity because reference and missing alleles are interpreted differently by the allele matcher. When positions are missing from the input PharmCAT does make assumptions about whether this is because they are reference or missing.  
 
-Missing positions can be added by the following way using the GATK 'EMIT_ALL_SITES', either during the pipeline, or after using:
+Missing positions can be added in the following way using GATK to 'EMIT_ALL_SITES':
 
-```
+```commandline
 java -jar GenomeAnalysisTK.jar -T HaplotypeCaller  \
      -R grc38.reference.fasta -I input.bam -o output.vcf \
      -L pharmcat_intervals.txt -glm BOTH --output_mode EMIT_ALL_SITES
@@ -52,23 +54,14 @@ The `pharmcat_intervals` text file is [included in the PharmCAT release package 
 
 Alternately, the `pharmcat_intervals.txt` file can also be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase.
 
-```shell script
+```commandline
 java -cp build/libs/pharmcat-*-all.jar \
     org.pharmgkb.pharmcat.definition.ChromosomalIntervals \
     -o /path/to/output_intervals.txt
 ```
 
 
-## The filter "PASS" tag is not considered so all variants are used:
-
-PharmCAT considers all variants in your file, even if they fail filters.  If you use a tool like VSQR you can use the following Perl one-liner to change the genotype to 0/0 if necessary:
-
-```
-perl -pe '/^((?!PASS).)*$/ && /^((?!0\/0).)*$/ && /^((?!0\|0).)*$/ && s/[0-9][\/|][0-9]/0|0/' merged_output.vcf > merged_output_pass.vcf
-```
-
-
-## Variant representation format
+## Must normalize variant representation
 
 Variant representation is an on-going problem in NGS ([related article](https://macarthurlab.org/2014/04/28/converting-genetic-variants-to-their-minimal-representation/)).  For example, the following vcf lines all specify the same variant with different formats:
 
@@ -79,8 +72,32 @@ chr7    117548628    .    G    .    .    PASS    CFTR:5T    GT    0/1
 chr7    117548628    .    G(T)7A    G(T)5A    .    PASS    CFTR:5T    GT    0/1
 ```
 
-Different NGS pipelines, the way files are created (for instance if a multisample file is split), and post-processing software tools all lead to these differences.  As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. For example, PharmCAT expects to find deletions as the ref="ATCT"  alt="A", rather than ref="TCT" alt=".".  Therefore you will need to replace all the deletions within in the file. If the ref is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string. 
+Different NGS pipelines, the way files are created (for instance if a multisample file is split), and post-processing software tools all lead to these differences.  As PharmCAT is directly matching these strings to what is in the definition files this can cause problems. For example, PharmCAT expects to find deletions as the ref="ATCT"  alt="A", rather than ref="TCT" alt=".".  Therefore you will need to replace all the deletions within in the file. If the ref is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string.
+
+To avoid ambiguity in variant representation, PharmCAT is using a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang).
 
 To ease the process of preparing VCF files for PharmCAT, we now provide a [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) that takes care of 1) the aforementioned variant representation format of insertions, deletions, and indels and 2) VCF normalization ([rules of left-alignment and parsimony for VCF variant representation](https://academic.oup.com/bioinformatics/article/31/13/2202/196142)). The preprocessing tool will render VCF variant representation format to PharmCAT's expectations.
 
-It is highly recommended that you always check the output files from our preprocessing tool manually to make sure the correct format normalization have been made. 
+It is highly recommended that you always check the output files from our preprocessing tool manually to make sure the correct format normalization have been made.
+
+
+
+
+## The `CHROM` field must be in the format __chr##__
+
+PharmCAT expects the `CHROM` field to have entries that begin with "chr" (e.g. `chr1` instead of just `1`).  If for some reason your VCF file does not do this, it can be updated using the following command:
+
+```commandline
+perl -pe '/^((?!^chr).)*$/ && s/^([^#])/chr$1/gsi' merged_output.vcf > merged_output.chrfixed.vcf
+```
+
+
+## The `QUAL` and `FILTER` columns are __not interpreted__
+
+PharmCAT considers all variants in your file, even if they fail filters.
+
+If you use a tool like VSQR you can use the following Perl one-liner to change the genotype to 0/0 if necessary:
+
+```commandline
+perl -pe '/^((?!PASS).)*$/ && /^((?!0\/0).)*$/ && /^((?!0\|0).)*$/ && s/[0-9][\/|][0-9]/0|0/' merged_output.vcf > merged_output_pass.vcf
+```

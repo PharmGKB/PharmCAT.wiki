@@ -1,15 +1,20 @@
-## General Requirements
-
 PharmCAT expects the incoming VCF files to follow the [official VCF spec](https://samtools.github.io/hts-specs/VCFv4.3.pdf).
 
 In addition, PharmCAT expects incoming VCF to have the following properties:
 
 1. Build version must be aligned to the __GRCh38 assembly__ (i.e. `b38`, `hg38`, etc.)
 1. __Any position not in the input VCF is assumed to be a "no call"__. Missing positions will _not_ be interpreted as reference. You must specify all positions in the input VCF that you want to be considered.
+1. Use a parsimonious, left aligned variant representation format.
+1. Have insertions and deletions normalized to the expected representation.
 1. The `CHROM` field must be in the format __chr##__
 1. The `QUAL` and `FILTER` columns are __not interpreted__. It is left to the user to remove data not meeting quality criteria _before_ passing it to PharmCAT.
 1. Should only have data for a __single sample__.  If it's a multi-sample VCF file, __only the first sample is used__.
-1. Have insertions and deletions normalized to the expected representation (see below).
+
+
+
+### Variant Representation Format
+
+To avoid ambiguity in variant representation, PharmCAT is using a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang).
 
 
 ### Insertions & Deletions
@@ -48,4 +53,4 @@ PharmCAT has an [example VCF file](pharmcat.example.vcf) for you to reference th
 
 For more details about fulfilling these requirements for PharmCAT read the [Preparing VCF Files](Preparing-VCF-Files) page.
 
-See [Preprocessing VCF Files for PharmCAT](Preprocessing-VCF-Files-for-PharmCAT) for a script to automate many of these steps.
+See [Preprocessing VCF Files for PharmCAT](Preprocessing-VCF-Files-for-PharmCAT) for a script to automate some of these steps.

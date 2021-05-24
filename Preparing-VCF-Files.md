@@ -12,28 +12,33 @@ The requirements for the VCF input file for PharmCAT are described in the VCF [r
 
 ## Must be aligned to GRCh38 Assembly
 
-PharmCAT requires vcf files aligned to GRCh38. Liftover can be problematic due to ambiguity in positions. In addition, many tools won't update the genotype. For instance, if you use [CrossMap](http://crossmap.sourceforge.net/) it will update the position and reference nucleotides. However, if the reference is now the same as the alternate, it will remove the variant from the file.  Likewise, [NCBI Remap](http://crossmap.sourceforge.net/) will not update genotypes, so even if the updated position means the variant should now be called as 0/0 it will not be updated from 1/1.  Presently there are only a few positions where this matters, but this will need to be very carefully checked.  
+PharmCAT requires VCF files aligned to GRCh38.
 
-We recommend aligning to GRCh38 from the very beginning - for example see our [pharmacogenomics NGS pipeline](https://github.com/PharmGKB/pgkb-ngs-pipeline).  
+We recommend aligning to GRCh38 from the very beginning - for example, see our [pharmacogenomics NGS pipeline](https://github.com/PharmGKB/pgkb-ngs-pipeline).
 
+While you can translate positions between assemblies, this can easily introduce errors into your data.  For example, LiftOver can be problematic due to ambiguity in positions. In addition, many tools won't update the genotype.
 
 ### Known issue with remapping
 
-We have discovered another issue with NCBI remap, which is that some of the alternates can be lost following remap.  For instance:
+If you use [CrossMap](http://crossmap.sourceforge.net/) it will update the position and reference nucleotides. However, if the reference is now the same as the alternate, it will remove the variant from the file.  
+
+Likewise, [NCBI Remap](http://crossmap.sourceforge.net/) will not update genotypes, so even if the updated position means the variant should now be called as 0/0 it will not be updated from 1/1.  Presently there are only a few positions where this matters, but this will need to be very carefully checked.  
+
+Another issue with NCBI remap is that some of the alternates can be lost following remap.  For instance:
 
 ```
-Pre Liftover: 2	234668879	rs57191451	CAT	C,CATAT,CATATAT	0/3
-Post Liftover:2	233760233	rs57191451	CAT	CATAT,CATATAT	0/3
+ Pre LiftOver: 2	234668879	rs57191451	CAT	C,CATAT,CATATAT	0/3
+Post LiftOver: 2	233760233	rs57191451	CAT	CATAT,CATATAT	0/3
 ```
 
 We currently do not have a fix for this (NCBI has been contacted), so again you will have to check these sites carefully by hand.
 
 
-### Liftover using the GATK
+### Example: LiftOver using the GATK
 
-This is a GRCh37-toGRCh38 liftover example which uses the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. The GATK LiftoverVcf tool can update genomic coordinates. If the reference allele and alternate allele are swapped in the new genome build for a single nucleotide polymorphism (SNP) locus, the GATK LiftoverVcf can reverse-complement the SNP, update the relevant genotypes (GT), and correct AF-like INFO fields. Due to the length of the example, we host the [example with detailed explanations on Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). 
+This is a GRCh37-toGRCh38 LiftOver example which uses the GATK LiftoverVcf tool on the UK Biobank genotype data in the GRCh37 coordinates. The GATK LiftoverVcf tool can update genomic coordinates. If the reference allele and alternate allele are swapped in the new genome build for a single nucleotide polymorphism (SNP) locus, the GATK LiftoverVcf can reverse-complement the SNP, update the relevant genotypes (GT), and correct AF-like INFO fields. Due to the length of the example, we host the [example with detailed explanations on Google Drive](https://docs.google.com/document/d/15rxe0iG2kruEWsvBCLyNGof-YRo5T10zuQiBJkUbyJ0/edit?usp=sharing). 
 
-Note: this shared example is not meant to be a comprehensive documentation of solutions to all liftover issues. Liftover may require additional data cleaning or preparation steps that are specific to your genomic data.
+Note: this example is not meant to be a comprehensive documentation of solutions to all LiftOver issues. LiftOver may require additional data cleaning or preparation steps that are specific to your genomic data.
 
 
 ## Must have all allele-defining positions

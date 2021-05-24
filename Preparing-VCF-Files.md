@@ -81,7 +81,15 @@ Different NGS pipelines, the way files are created (for instance if a multisampl
 
 To avoid ambiguity in variant representation, PharmCAT is using a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang).
 
-To ease the process of preparing VCF files for PharmCAT, we now provide a [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) that takes care of 1) the aforementioned variant representation format of insertions, deletions, and indels and 2) VCF normalization ([rules of left-alignment and parsimony for VCF variant representation](https://academic.oup.com/bioinformatics/article/31/13/2202/196142)). The preprocessing tool will render VCF variant representation format to PharmCAT's expectations.
+To normalize VCF (i.e., enforcing a parsimonious, left-aligned variant representation format),  You can use our provided [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT).
+
+```Preprocessing tool command
+python3 src/scripts/PharmCAT_VCF_Preprocess.py --input_vcf input.vcf.gz \
+--ref_pgx_vcf pgx_positions.vcf.gz \
+--output_prefix prefix_of_normalized_vcf
+```
+
+The `pgx_positions.vcf` text file is [included in the PharmCAT release package on GitHub](https://github.com/PharmGKB/PharmCAT/releases). More information of the VCF preprocessing tool is available at the [Preprocessing VCF Files for PharmCAT](Preprocessing-VCF-Files-for-PharmCAT).
 
 It is highly recommended that you always check the output files from our preprocessing tool manually to make sure the correct format normalization have been made.
 
@@ -90,7 +98,7 @@ It is highly recommended that you always check the output files from our preproc
 
 ## The `CHROM` field must be in the format __chr##__
 
-PharmCAT expects the `CHROM` field to have entries that begin with "chr" (e.g. `chr1` instead of just `1`).  If for some reason your VCF file does not do this, it can be updated using the following command:
+PharmCAT expects the `CHROM` field to have entries that begin with "chr" (e.g. `chr1` instead of just `1`).  The [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) discussed in the section of [Must normalize variant representation](#must-normalize-variant-representation) takes care of this issue by automatically detecting and updating the `CHROM` field format. Alternatively,`CHROM` field format can be updated using the following command:
 
 ```commandline
 perl -pe '/^((?!^chr).)*$/ && s/^([^#])/chr$1/gsi' merged_output.vcf > merged_output.chrfixed.vcf

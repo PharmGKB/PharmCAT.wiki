@@ -83,4 +83,4 @@ Different NGS pipelines, the way files are created (for instance if a multisampl
 
 To ease the process of preparing VCF files for PharmCAT, we now provide a [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) that takes care of 1) the aforementioned variant representation format of insertions, deletions, and indels and 2) VCF normalization ([rules of left-alignment and parsimony for VCF variant representation](https://academic.oup.com/bioinformatics/article/31/13/2202/196142)). The preprocessing tool will render VCF variant representation format to PharmCAT's expectations.
 
-It is highly recommended that you always check the output files from out preprocessing tool manually to make sure the correct format normalization have been made. 
+It is highly recommended that you always check the output files from our preprocessing tool manually to make sure the correct format normalization have been made. 

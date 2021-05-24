@@ -8,3 +8,15 @@ For one thing, we do not know what "wild type" is because it can vary based on y
   
 You have to decide on how accurate you want the data you provide to PharmCAT should be, especially if you're making any clinical decisions based on PharmCAT's results.  If you wish to make assumptions of your data, you are welcome to do so.  Instructions on how to do this can be found [here](Preparing-VCF-Files).
  
+
+
+
+### Can I run PharmCAT on my 23andMe Data?
+
+Yes, but...
+
+1. **23andMe does genotyping and not sequencing**.  You will not have full coverage of the positions used by PharmCAT.
+   This means you will have to make assumptions about those missing positions.
+2. As of May 2021, **[23andMe uses GRCh37](https://customercare.23andme.com/hc/en-us/articles/212883767-Which-reference-genome-does-23andMe-use-)**.
+   This means you will have to re-align your data to GRCh38.
+   

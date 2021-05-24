@@ -9,11 +9,12 @@ In addition, PharmCAT expects incoming VCF to have the following properties:
 1. The `CHROM` field must be in the format __chr##__
 1. The `QUAL` and `FILTER` columns are __not interpreted__. It is left to the user to remove data not meeting quality criteria _before_ passing it to PharmCAT.
 1. Should only have data for a __single sample__.  If it's a multi-sample VCF file, __only the first sample is used__.
+1. Have insertions and deletions normalized to the expected representation (see below).
 
 
-## Insertions & Deletions
+### Insertions & Deletions
 
-### Deletions
+#### Deletions
 
 PharmCAT expects deletions to be represented with an "anchoring" base at the beginning of the `REF` sequence and then the anchoring base to also appear in the `ALT` sequence. For example, the following shows a deletion of `AGAAATGGAA`:
 
@@ -31,7 +32,7 @@ chr10	94942212	.	AGAAATGGAA	.	.	PASS	do-not-want	GT	0/1
 
 If the REF is a single letter it means no variant was found, so it's safe to replace it with the appropriate nucleotide string.
 
-### Insertions
+#### Insertions
 
 Similarly, PharmCAT expects to find insertions with a reference base `REF="A" ALT="ATCT"`. For example, here's an insertion of `A`:
 
@@ -46,3 +47,5 @@ chr7	99652770	rs41303343	T	TA	.	PASS	desired-insertion-format	GT	0/1
 PharmCAT has an [example VCF file](pharmcat.example.vcf) for you to reference that can be successfully run through PharmCAT.
 
 For more details about fulfilling these requirements for PharmCAT read the [Preparing VCF Files](Preparing-VCF-Files) page.
+
+See [Preprocessing VCF Files for PharmCAT](Preprocessing-VCF-Files-for-PharmCAT) for a script to automate many of these steps.

@@ -8,7 +8,7 @@ You can either build a fresh copy of the Jar file yourself or download a pre-com
 
 PharmCAT takes VCF files as input.
 
-> :warning: Please make sure you have read and undertand PharmCAT's [VCF requirements](VCF-Requirements).
+:warning: Please make sure you have read and undertand PharmCAT's [VCF requirements](VCF-Requirements).
 
 ## Building (optional)
 

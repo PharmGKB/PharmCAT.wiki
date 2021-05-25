@@ -81,19 +81,21 @@ Different NGS pipelines, the way files are created (for instance if a multisampl
 
 To avoid ambiguity in variant representation, PharmCAT is using a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang).
 
-To normalize VCF (i.e., enforcing a parsimonious, left-aligned variant representation format), you can use the [bcftools](http://samtools.github.io/bcftools/bcftools.html).
+We recommend performing this normalization with [bcftools](http://samtools.github.io/bcftools/bcftools.html):
 
-```
+```commandline
 bcftools norm -m+ -c ws -Oz -o output.vcf -f grc38.reference.fasta input.vcf
 ```
 
-`-m+` joins biallelic sites into multiallelic records (+). \
-`-f <ref_seq_fasta>` is the reference sequence. This flag is required for normalization. \
-`-c ws` when incorrect or missing REF allele is encountered, warn (w) and set/fix(s) bad sites.
+* `-m+` joins biallelic sites into multiallelic records (+)
+* `-f <ref_seq_fasta>` is the reference sequence. This flag is required for normalization
+* `-c ws` when incorrect or missing REF allele is encountered, warn (w) and set/fix(s) bad sites
 
-Alternatively, we provide a [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) to normalize and prepare VCFs for PharmCAT. More information of the VCF preprocessing tool is available at the [Preprocessing VCF Files for PharmCAT](Preprocessing-VCF-Files-for-PharmCAT).
+Please consult the [bcftools documentation](http://samtools.github.io/bcftools/bcftools.html) for details.
 
-It is highly recommended that you always check the output files from our preprocessing tool manually to make sure the correct format normalization have been made.
+Alternatively, you can PharmCAT's [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT), which also relies on bcftools for this.
+
+It is highly recommended that you always check the output files from these tools manually to make sure the correct format normalizations have been made.
 
 
 ## The `CHROM` field must be in the format __chr##__

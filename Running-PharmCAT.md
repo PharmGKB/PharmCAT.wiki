@@ -6,14 +6,16 @@ You will need [Java 1.8](http://www.oracle.com/technetwork/java/javase/downloads
 
 You can either build a fresh copy of the Jar file yourself or download a pre-compiled Jar file from our [releases page](https://github.com/PharmGKB/PharmCAT/releases/).
 
-## Building (optional)
+PharmCAT takes VCF files as input.
 
-You will need to have [Gradle](https://gradle.org) installed to compile PharmCAT.
+> Please make sure you have read and undertand PharmCAT's [VCF requirements](VCF-Requirements).
+
+## Building (optional)
 
 Checkout the repo and from the base repo directory run:
 
 ```commandline
-> ./gradlew shadowJar
+# ./gradlew shadowJar
 ```
 
 This will build a "fat" jar with bundled dependencies in `build/libs`. You can use this jar file in the following section.
@@ -26,7 +28,7 @@ For more information on building PharmCAT, check [Building PharmCAT](Building-Ph
 From the command line:
 
 ```commandline
-> java -jar <path_to_pharmcat_jar_file> -vcf <sample_file> -o <output_dir>
+# java -jar <path_to_pharmcat_jar_file> -vcf <sample_file> -o <output_dir>
 ```
 
 Where:

@@ -81,9 +81,9 @@ Different NGS pipelines, the way files are created (for instance if a multisampl
 
 To avoid ambiguity in variant representation, PharmCAT is using a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang).
 
-To normalize VCF (i.e., enforcing a parsimonious, left-aligned variant representation format),  You can use our provided [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT).
+To normalize VCF (i.e., enforcing a parsimonious, left-aligned variant representation format), you can use the [PharmCAT VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT).
 
-```Preprocessing tool command
+```commandline
 python3 src/scripts/PharmCAT_VCF_Preprocess.py --input_vcf input.vcf.gz \
 --ref_pgx_vcf pgx_positions.vcf.gz \
 --output_prefix prefix_of_normalized_vcf
@@ -94,11 +94,13 @@ The `pgx_positions.vcf` text file is [included in the PharmCAT release package o
 It is highly recommended that you always check the output files from our preprocessing tool manually to make sure the correct format normalization have been made.
 
 
-
-
 ## The `CHROM` field must be in the format __chr##__
 
-PharmCAT expects the `CHROM` field to have entries that begin with "chr" (e.g. `chr1` instead of just `1`).  The [VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) discussed in the section of [Must normalize variant representation](#must-normalize-variant-representation) takes care of this issue by automatically detecting and updating the `CHROM` field format. Alternatively,`CHROM` field format can be updated using the following command:
+PharmCAT expects the `CHROM` field to have entries that begin with "chr" (e.g. `chr1` instead of just `1`).
+
+The [PharmCAT VCF preprocessing tool](Preprocessing-VCF-Files-for-PharmCAT) takes care of this issue by automatically detecting and updating the `CHROM` field format.
+
+Alternatively,`CHROM` field format can be updated using the following command:
 
 ```commandline
 perl -pe '/^((?!^chr).)*$/ && s/^([^#])/chr$1/gsi' merged_output.vcf > merged_output.chrfixed.vcf

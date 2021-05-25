@@ -2,11 +2,11 @@ PharmCAT expects the incoming VCF files to follow the [official VCF spec](https:
 
 In addition, PharmCAT expects incoming VCF to have the following properties:
 
-1. Build version must be aligned to the __GRCh38 assembly__ (i.e. `b38`, `hg38`, etc.)
+1. Build version must be aligned to the __GRCh38 assembly__ (aka `b38`, `hg38`, etc.).
 1. __Any position not in the input VCF is assumed to be a "no call"__. Missing positions will _not_ be interpreted as reference. You must specify all positions in the input VCF that you want to be considered.
 1. Use a parsimonious, left aligned variant representation format.
 1. Have insertions and deletions normalized to the expected representation.
-1. The `CHROM` field must be in the format __chr##__
+1. The `CHROM` field must be in the format __chr##__.
 1. The `QUAL` and `FILTER` columns are __not interpreted__. It is left to the user to remove data not meeting quality criteria _before_ passing it to PharmCAT.
 1. Should only have data for a __single sample__.  If it's a multi-sample VCF file, __only the first sample is used__.
 

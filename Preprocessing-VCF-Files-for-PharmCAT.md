@@ -5,11 +5,10 @@ We have developed a python script that can preprocess VCF files to prepare them 
 This tool will:
 
 1. Automatically download the necessary Human Reference Genome Sequence fasta and index files from the NIH FTP site, if files are not provided.
-1. Elminate positions that PharmCAT does not care about.
+1. Eliminate positions that PharmCAT does not care about.
 2. Perform VCF normalization - a standardization process that turns VCF into a parsimonious, left-aligned variant representation format (as discussed in [Unified Representation of Genetic Variants](https://doi.org/10.1093/bioinformatics/btv112) by Tan, Abecasis, and Kang)
 3. Normalize multiallelic variant representation.
-4. Generate PharmCAT-ready, single-sample VCF file(s)
-5. Report missing pharmacogenomics core allele defining positions (pending: further instructions for dealing with missing genotype information)
+4. Process a subset of samples if a sample file is provided.
 
 Two types of **output** are availble from the PharmCAT VCF preprocessing tool:
 
@@ -42,6 +41,7 @@ python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 --input_vcf path/compressed_vcf.vcf.gz \
 --ref_seq /path/to/reference/human/genome/sequence/grch38 \
 --ref_pgx_vcf /path/to/pharmcat.v0.8.0.vcf.gz \
+--sample_file /path/to/sample.file \
 --path_to_bcftools /path/to/executable/bcftools \
 --path_to_tabix /path/to/executable/tabix \
 --output_folder /folder/to/output/vcf \
@@ -54,6 +54,7 @@ python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 
 **Optional** input arguments or files
 * `--ref_seq`  The fasta file of [Genome Reference Consortium Human Build 38 patch release 13 (GRCh38.p13)](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39/) from `/path/to/grch38`. The fasta file has to be decompressed and indexed (.fai). These mandatory files will be automatically downloaded (~1GB) from the NIH FTP site to the current working directory if not provided by user (see **Notes** for details).
+* `--sample_file` The list of samples to be processed and prepared for the PharmCAT. The file should contain one sample at a line.
 * `--path_to_bcftools`  Bcftools must be installed. This argument is optional if users can invoke bcftools directly using the command line `bcftools <commands>`. Alternatively, users can download and unpack [bcftools](http://www.htslib.org/download/) and provide the path to the executable bcftools program as `/path/to/executable/bcftools`.
 * `--path_to_tabix` Similar to bcftools, Tabix must be installed. Tabix is a part of the [htslib](http://www.htslib.org/download/). If users cannot directly invoke tabix using the command line `tabix <commands>`, the alternative is to download and unpack [htslib](http://www.htslib.org/download/) and provide the path to the executable tabix program as `/path/to/executable/tabix` that is under the htslib program folder.
 * `--output_folder`  Output a compressed PharmCAT VCF file to /path/to/output/pharmcat/vcf. The default is the current working directory.

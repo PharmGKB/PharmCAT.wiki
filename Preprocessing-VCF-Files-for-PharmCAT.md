@@ -27,10 +27,14 @@ To run the tool, you need to download the following bioinformatic tools:
 * [htslib v1.11](http://www.htslib.org/download/)
 
 We assume a working python3 installation with necessary dependencies:
-* python >= 3.8
-* cyvcf2==0.30.4
-* pandas==1.2.3
-* scikit-allel==1.3.3
+* python >= 3.5
+* pandas>=1.2.3
+* scikit-allel>=1.3.3
+
+To install necessary python packages, run the following code
+```
+pip3 install -r src/scripts/PharmCAT_VCF_Preprocess_py3_requirements.txt
+```
 
 ### Command line
 
@@ -50,13 +54,13 @@ python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 
 **Mandatory** input argument:
 * `--input_vcf`  An input VCF file with one or multiple samples from `/path/to/vcf/file`. The input VCF has to be a bgzip compressed VCF file ended with ".vcf.gz".
-- `--ref_pgx_vcf`  A file of PGx core allele defining variants used by the PharmCAT in VCF format from /path/to/ref/pgx/vcf. This file is available from the [PharmCAT GitHub release page](https://github.com/PharmGKB/PharmCAT/releases). However, there is currently a minor error in the PharmCAT PGx core allele defining VCF. See **Notes** for how to fix this minor error.
+- `--ref_pgx_vcf`  A file of PGx core allele defining variants used by the PharmCAT in VCF format from /path/to/ref/pgx/vcf. This file is available from the [PharmCAT GitHub release page](https://github.com/PharmGKB/PharmCAT/releases) or directly under `src/scripts/test/pharmcat_pgx_vcf/pharmcat_positions_0.8.0_updated_06222021.vcf.gz` (recommended). (See **Note 2**)
 
 **Optional** input arguments or files
 * `--ref_seq`  The fasta file of [Genome Reference Consortium Human Build 38 patch release 13 (GRCh38.p13)](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39/) from `/path/to/grch38`. The fasta file has to be decompressed and indexed (.fai). These mandatory files will be automatically downloaded (~1GB) from the NIH FTP site to the current working directory if not provided by user (see **Notes** for details).
 * `--sample_file` The list of samples to be processed and prepared for the PharmCAT. The file should contain one sample at a line.
-* `--path_to_bcftools`  Bcftools must be installed. This argument is optional if users can invoke bcftools directly using the command line `bcftools <commands>`. Alternatively, users can download and unpack [bcftools](http://www.htslib.org/download/) and provide the path to the executable bcftools program as `/path/to/executable/bcftools`.
-* `--path_to_tabix` Similar to bcftools, Tabix must be installed. Tabix is a part of the [htslib](http://www.htslib.org/download/). If users cannot directly invoke tabix using the command line `tabix <commands>`, the alternative is to download and unpack [htslib](http://www.htslib.org/download/) and provide the path to the executable tabix program as `/path/to/executable/tabix` that is under the htslib program folder.
+* `--path_to_bcftools`  Bcftools must be installed. This argument is optional if users can run bcftools directly using the command line `bcftools <commands>`. Alternatively, users can download and unpack [bcftools](http://www.htslib.org/download/) and provide the path to the executable bcftools program as `/path/to/executable/bcftools`.
+* `--path_to_tabix` Similar to bcftools, Tabix must be installed. Tabix is a part of the [htslib](http://www.htslib.org/download/). If users cannot directly run tabix using the command line `tabix <commands>`, the alternative is to download and unpack [htslib](http://www.htslib.org/download/) and provide the path to the executable tabix program as `/path/to/executable/tabix` that is under the htslib program folder.
 * `--output_folder`  Output a compressed PharmCAT VCF file to /path/to/output/pharmcat/vcf. The default is the current working directory.
 * `--output_prefix`  Prefix of the output VCF files. Default is `pharmcat_ready_vcf`.
     1. `≥` 1 PharmCAT-ready VCF file(s) will be suffixed with "<sample_ID>.vcf.gz", for example, `pharmcat_ready_vcf.<sample_ID>.vcf.gz`.
@@ -107,13 +111,8 @@ Till Jan 2021, The latest Human Reference Genome assembly is **GRCh38.p13** whic
 
 For more information of the GRCh38.p13, please refer to the [pertinent NCBI Assembly Website](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39). Download and preparation of the human reference genome followed [this blog](http://lh3.github.io/2017/11/13/which-human-reference-genome-to-use).
 
-#### 2. Fixing the typo in the pharmcat.v0.7.1.vcf.gz
-1. Download the file `pharmcat.v0.7.1.vcf.gz` to a desired path.
-2. Decompress the VCF file by double-clicking the compressed file or running `gunzip pharmcat.v0.7.1.vcf.gz` in a terminal.
-3. Open the file using a text editor either using GUI or through a terminal `vi pharmcat.v0.7.1.vcf`.
-4. In line 98 for `rs72549309`, correct the REF allele at the forth column from `AATGA` to `AAGTA`.
-5. Save the change.
-6. Compress the VCF using bgzip in a terminal `bgzip pharmcat.v0.7.1.vcf`. If you want to keep the uncompressed version, run `bgzip -c pharmcat.v0.7.1.vcf > pharmcat.v0.7.1.vcf.gz` instead.
+#### 2. Fixing the reference PGx allele defining position VCF
+We provided a manually corrected VCF of reference PGx allele defining positions in this GitHub repository, `PharmCAT/src/scripts/test/pharmcat_pgx_vcf/pharmcat_positions_0.8.0_updated_06222021.vcf.gz`.
 
 
 

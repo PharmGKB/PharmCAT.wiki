@@ -2,11 +2,14 @@ This will run the entire PharmCAT tool.
 
 ## Requirements
 
-You will need [Java 1.8](http://www.oracle.com/technetwork/java/javase/downloads/index.html). This was developed and run on the official Oracle JDK.
+You will need Java 11. This was developed and run on [OpenJDK 11](https://adoptopenjdk.net).
 
 You can either build a fresh copy of the Jar file yourself or download a pre-compiled Jar file from our [releases page](https://github.com/PharmGKB/PharmCAT/releases/).
 
 PharmCAT takes VCF files as input.
+
+_Note_: PharmCAT does not need a network connection during runtime. All data needed by PharmCAT is either supplied by 
+the user on the command-line or self-contained.
 
 :warning: Please make sure you have read and undertand PharmCAT's [VCF requirements](VCF-Requirements).
 

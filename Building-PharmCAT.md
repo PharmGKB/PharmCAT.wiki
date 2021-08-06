@@ -15,7 +15,7 @@ You will also need to have [Gradle](https://gradle.org) installed to compile Pha
 To update the data PharmCAT relies on:
 
 ```
-> gradle updateData
+> ./gradlew updateData
 ```
 
 To run this successfully, you will need to have `pharmcat.properties` in your home directory with two properties set:
@@ -33,13 +33,13 @@ Non-developers can download the latest version of the data on the [Releases page
 To build the PharmCAT distribution packages:
 
 ```
-> gradle assemble
+> ./gradlew assemble
 ```
 
 To build the PharmCAT fat/uber-jar:
 
 ```
-> gradle shadowJar
+> ./gradlew shadowJar
 ```
 
 To build VCF file with all positions used to match alleles in PharmCAT and a text file of all intervals where genotypes are read from:

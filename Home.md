@@ -1,6 +1,6 @@
 ## Running PharmCAT
 
-PharmCAT requires [Java 1.8 or newer](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+PharmCAT requires [Java 11 or newer](https://adoptopenjdk.net) to run or compile.
 
 * [Running PharmCAT](Running-PharmCAT)
 * [Frequently Asked Quesions](FAQs)

@@ -1,13 +1,16 @@
 ## Java
 
-The PharmCAT application is written in Java and was developed and tested in Oracle Java SE 8. PharmCAT is not guaranteed to work with other versions or implementations of Java.
+The PharmCAT application is written in Java and was developed and tested with [OpenJDK 11](https://adoptopenjdk.net). 
+PharmCAT is not guaranteed to work with other versions or implementations of Java.
 
-You will need to install the current Java SE JDK 8 to build PharmCAT.
+You will need to install [OpenJDK](https://adoptopenjdk.net) to compile and run PharmCAT. This was tested and will run 
+with Java 11 but may also run with newer versions as well. 
 
 
 ## Gradle
 
-You will also need to have [Gradle](https://gradle.org) installed to compile PharmCAT.
+We use [Gradle](https://gradle.org) to compile PharmCAT. The repo comes with gradle wrapper scripts (i.e. gradlew and 
+gradlew.bat), you are not required to install it separately.
 
 
 ## Development
@@ -45,6 +48,6 @@ To build the PharmCAT fat/uber-jar:
 To build VCF file with all positions used to match alleles in PharmCAT and a text file of all intervals where genotypes are read from:
 
 ```shell
-> gradle extractPositions
-> gradle extractIntervals
+> ./gradlew extractPositions
+> ./gradlew extractIntervals
 ```

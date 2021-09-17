@@ -49,7 +49,8 @@ python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 --path_to_bcftools /path/to/executable/bcftools \
 --path_to_tabix /path/to/executable/tabix \
 --output_folder /folder/to/output/vcf \
---output_prefix pharmcat_ready_vcf_prefix
+--output_prefix pharmcat_ready_vcf_prefix \
+--keep_intermediate_files
 ```
 
 **Mandatory** input argument:
@@ -67,6 +68,7 @@ python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 * `--output_prefix`  Prefix of the output VCF files. Default is `pharmcat_ready_vcf`.
     1. `≥` 1 PharmCAT-ready VCF file(s) will be suffixed with "<sample_ID>.vcf.gz", for example, `pharmcat_ready_vcf.<sample_ID>.vcf.gz`.
     2. The report of missing PGx positions will be suffixed with ".missing_pgx_var.vcf.gz", for example `pharmcat_ready_vcf.missing_pgx_var.vcf.gz`.
+* `--keep_intermediate_files` Providing this option will help you save useful intermediate files, for example, a normalized, multiallelic VCF named <input_prefix.pgx_regions.normalized.multiallelic.vcf.gz>, which will include all PGx regions from the first position to the last one in each chromosome as listed in the reference PGx VCF.
 
 
 ## Tutorial

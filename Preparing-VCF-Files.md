@@ -47,23 +47,17 @@ All positions that are used to define alleles in PharmCAT must be present in the
 
 PharmCAT needs this level specificity because reference and missing alleles are interpreted differently by the allele matcher. When positions are missing from the input PharmCAT does make assumptions about whether this is because they are reference or missing.  
 
-Missing positions can be added in the following way using GATK to 'EMIT_ALL_SITES':
+Missing positions can be added in the following way using GATK to 'EMIT_ALL_ACTIVE_SITES':
 
 ```commandline
-java -jar GenomeAnalysisTK.jar -T HaplotypeCaller  \
-     -R grc38.reference.fasta -I input.bam -o output.vcf \
-     -L pharmcat_intervals.txt -glm BOTH --output_mode EMIT_ALL_SITES
+gatk --java-options "-Xmx4g" HaplotypeCaller \
+     -R grc38.reference.fasta -I input.bam -O output.vcf \
+     -L pharmcat_positions.vcf -ip 20 --output-mode EMIT_ALL_ACTIVE_SITES
 ```
 
-The `pharmcat_intervals` text file is [included in the PharmCAT release package on GitHub](https://github.com/PharmGKB/PharmCAT/releases).
+The `pharmcat_positions.vcf` file is [included in the PharmCAT release package on GitHub](https://github.com/PharmGKB/PharmCAT/releases).
 
-Alternately, the `pharmcat_intervals.txt` file can also be generated from the `ChromosomalIntervals` class in the main PharmCAT codebase.
-
-```commandline
-java -cp build/libs/pharmcat-*-all.jar \
-    org.pharmgkb.pharmcat.definition.ChromosomalIntervals \
-    -o /path/to/output_intervals.txt
-```
+Please refer to the [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles/360037225632-HaplotypeCaller) documentation for details and tuning options.
 
 
 ## Must normalize variant representation

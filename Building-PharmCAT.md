@@ -24,15 +24,6 @@ To build the PharmCAT jar that contains all dependencies:
 
 This will put a new JAR file in the `build/libs` directory with the current version number in the filename.
 
-To build VCF file with all positions used to match alleles in PharmCAT and a text file of all intervals where genotypes are read from:
-
-```shell
-> ./gradlew extractPositions
-> ./gradlew extractIntervals
-```
-
-These will write output files to the `build` directory. These files are included in [Releases on GitHub](https://github.com/PharmGKB/PharmCAT/releases) so, typically, you should not need to run this.
-
 
 ## Development
 
@@ -44,7 +35,7 @@ you can safely ignore this.
 To update the data PharmCAT relies on:
 
 ```shell
-> ./gradlew updateData
+> make updateData
 ```
 
 Non-developers can download the latest version of the data on the [Releases page](https://github.com/PharmGKB/PharmCAT/releases).

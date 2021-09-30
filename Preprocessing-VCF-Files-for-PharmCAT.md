@@ -23,8 +23,8 @@ Two types of **output** are availble from the PharmCAT VCF preprocessing tool:
 We assume that the input VCF files are prepared following the [Variant Call Format (VCF) Version >= 4.1](https://samtools.github.io/hts-specs/VCFv4.2.pdf).
 
 To run the tool, you need to download the following bioinformatic tools:
-* [bcftools v1.12](http://www.htslib.org/download/)
-* [htslib v1.12](http://www.htslib.org/download/)
+* [bcftools >= v1.11](http://www.htslib.org/download/)
+* [htslib >= v1.11](http://www.htslib.org/download/)
 
 We assume a working python3 installation with necessary dependencies:
 * python >= 3.5
@@ -44,7 +44,7 @@ To normalize and prepare a VCF file (single or multiple samples) for the PharmCA
 python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 --input_vcf path/compressed_vcf.vcf.gz \
 --ref_seq /path/to/reference/human/genome/sequence/grch38 \
---ref_pgx_vcf /path/to/pharmcat.v0.8.0.vcf.gz \
+--ref_pgx_vcf /path/to/pharmcat.reference.vcf.gz \
 --sample_file /path/to/sample.file \
 --path_to_bcftools /path/to/executable/bcftools \
 --path_to_tabix /path/to/executable/tabix \
@@ -57,7 +57,7 @@ python3 src/scripts/PharmCAT_VCF_Preprocess.py \
 * `--input_vcf` or `--input_list`   An VCF file or a list of VCFs, respectively. The VCF can have >= 1 sample. For `--input_list`, the VCF file names do not have to be sorted but have to be formatted as one file location per line. The input VCF has to be a bgzip compressed VCF file ended with ".vcf.gz".
 
 
-* `--ref_pgx_vcf`  A file of PGx core allele defining variants used by the PharmCAT in VCF format from /path/to/ref/pgx/vcf. We recommend using the manually inspected `src/scripts/test/pharmcat_pgx_vcf/pharmcat_positions_0.8.0_updated_06222021.vcf.gz` (under Development branch). (See **Note 2**)
+* `--ref_pgx_vcf`  A file of PGx core allele defining variants used by the PharmCAT in VCF format from /path/to/ref/pgx/vcf. We recommend using the manually inspected `src/scripts/test/pharmcat_pgx_vcf/pharmcat_positions_1.0.0_sorted.vcf.gz` (under Development branch). (See **Note 2**)
 
 **Optional** input arguments or files
 * `--ref_seq`  The fasta file of [Genome Reference Consortium Human Build 38 patch release 13 (GRCh38.p13)](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39/) from `/path/to/grch38`. The fasta file has to be decompressed and indexed (.fai). These mandatory files will be automatically downloaded (~1GB) from the NIH FTP site to the current working directory if not provided by user (see **Notes** for details).
@@ -115,8 +115,8 @@ Till Jan 2021, The latest Human Reference Genome assembly is **GRCh38.p13** whic
 
 For more information of the GRCh38.p13, please refer to the [pertinent NCBI Assembly Website](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39). Download and preparation of the human reference genome followed [this blog](http://lh3.github.io/2017/11/13/which-human-reference-genome-to-use).
 
-#### 2. Fixing the reference PGx allele defining position VCF
-We provide a manually inpected VCF of reference PGx allele defining positions in this GitHub repository, `PharmCAT/src/scripts/test/pharmcat_pgx_vcf/pharmcat_positions_0.8.0_updated_06222021.vcf.gz`. This PGx VCF fixes the variant representation format of several INDELs. These errors will be fixed at the next PharmCAT release. For now, please use the recommended `pharmcat_positions_0.8.0_updated_06222021.vcf.gz`.
+#### 2. Sorting the reference PGx allele defining position VCF
+We provide a sorted VCF of reference PGx allele defining positions in this GitHub repository, `PharmCAT/src/scripts/test/pharmcat_pgx_vcf/pharmcat_positions_1.0.0_sorted.vcf.gz` under the development branch.
 
 
 

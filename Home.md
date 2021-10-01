@@ -1,6 +1,6 @@
 ## Running PharmCAT
 
-PharmCAT requires [Java 11 or newer](https://adoptopenjdk.net) to run or compile.
+PharmCAT requires [Java 14 or newer](https://adoptopenjdk.net) to run or compile.
 
 * [Running PharmCAT](Running-PharmCAT)
 * [Frequently Asked Quesions](FAQs)

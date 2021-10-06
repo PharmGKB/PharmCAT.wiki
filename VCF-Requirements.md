@@ -49,7 +49,7 @@ chr7	99652770	rs41303343	T	TA	.	PASS	desired-insertion-format	GT	0/1
 
 ## More Information
 
-PharmCAT has an [example VCF file](pharmcat.example.vcf) for you to reference that can be successfully run through PharmCAT.
+Every PharmCAT [release](https://github.com/PharmGKB/PharmCAT/releases) includes a `pharmcat_positions.vcf` VCF file that contains all positions of interest to PharmCAT.
 
 For more details about fulfilling these requirements for PharmCAT read the [Preparing VCF Files](Preparing-VCF-Files) page.
 

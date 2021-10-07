@@ -2,7 +2,7 @@ This will run the entire PharmCAT tool.
 
 ## Requirements
 
-You will need Java 14. This was developed and run on [OpenJDK 11](https://adoptopenjdk.net).
+You will need Java 14. This was developed and run on [OpenJDK 14](https://adoptopenjdk.net).
 
 You can either build a fresh copy of the Jar file yourself or download a pre-compiled Jar file from our [releases page](https://github.com/PharmGKB/PharmCAT/releases/).
 

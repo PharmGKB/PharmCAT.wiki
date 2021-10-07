@@ -2,11 +2,9 @@
 
 ### Java
 
-The PharmCAT application is written in Java and was developed and tested with [OpenJDK 14](https://adoptopenjdk.net). 
-PharmCAT is not guaranteed to work with other versions or implementations of Java.
+The PharmCAT application is written in Java and was developed and tested with [OpenJDK 14](https://adoptium.net/index.html?variant=openjdk17&jvmVariant=hotspot). 
 
-You will need to install [OpenJDK](https://adoptopenjdk.net) to compile and run PharmCAT. This was tested and will run 
-with Java 14 but may also run with newer versions as well. 
+You will need to install [Java 14 or newer](https://adoptium.net/index.html?variant=openjdk17&jvmVariant=hotspot) to compile and run PharmCAT. 
 
 ### Gradle
 

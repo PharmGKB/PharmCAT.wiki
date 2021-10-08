@@ -1,5 +1,4 @@
-We have developed a python script that can preprocess VCF files to prepare them for use by PharmCAT.
-
+The PharmCAT VCF preprocessor is a script that can preprocess VCF files for PharmCAT.
 
 
 This tool will:

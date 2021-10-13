@@ -41,13 +41,13 @@ pip3 install -r PharmCAT_VCF_Preprocess_py3_requirements.txt
 To normalize and prepare a VCF file (single or multiple samples) for PharmCAT, run the following code substituted with proper arguments/inputs:
 
 ```
-# succint version
+# kickstart
 python3 PharmCAT_VCF_Preprocess.py \
---input_vcf path/to/compressed_vcf.vcf.gz 
+--input_vcf path/to/compressed_vcf.vcf.gz
 
-# full arguments
+# more arguments
 python3 PharmCAT_VCF_Preprocess.py \
---input_vcf path/compressed_vcf.vcf.gz \
+--input_list path/to/vcf_list.txt \
 --ref_seq /path/to/reference/human/genome/sequence/grch38 \
 --ref_pgx_vcf /path/to/pharmcat_positions.vcf.bgz \
 --sample_file /path/to/sample.file \
@@ -59,7 +59,8 @@ python3 PharmCAT_VCF_Preprocess.py \
 ```
 
 **Mandatory** input argument:
-* `--input_vcf` or `--input_list`   An VCF file or a list of VCFs, respectively. The VCF can have >= 1 sample. For `--input_list`, the VCF file names do not have to be sorted but have to be formatted as one file location per line. The input VCF has to be a bgzip compressed VCF file ended with ".vcf.gz".
+* `--input_vcf` or `--input_list`   An VCF file or a list of VCFs, respectively. The VCF can have >= 1 sample.
+  * For `--input_list`, the list of VCFs have to be sorted. Each line shows one VCF file location. The input VCF has to be a bgzip compressed VCF file ended with ".vcf.gz".
 
 
 **Optional** input arguments or files
@@ -81,7 +82,7 @@ python3 PharmCAT_VCF_Preprocess.py \
 ### Case 1 - single-sample VCF
 Imagine we have a VCF named *"test_1.vcf.gz"* to be used in PharmCAT.
 ```
-$ gunzip -c test_1.vcf.gz 
+$ gunzip -c test_1.vcf.gz
 
 ##fileformat=VCFv4.1
 ##source=PharmCAT allele definitions
@@ -100,14 +101,14 @@ Command to run the PharmCAT VCF preprocessor:
 $ python3 PharmCAT_VCF_Preprocess.py --input_vcf test_1.vcf.gz
 ```
 
-VCF preprocessor will return two files in this test case. 
-1. one named *"pharmcat_ready_vcf.Sample_1.vcf"*, which is a PharmCAT-ready vcf
-2. the other named *"pharmcat_ready_vcf.missing_pgx_var.vcf.gz"* as a report of missing PGx positions. 
+VCF preprocessor will return two files in this test case.
+1. one named *"pharmcat_ready_vcf.Sample_1.vcf"*, which is a PharmCAT-ready VCF
+2. the other named *"pharmcat_ready_vcf.missing_pgx_var.vcf.gz"* as a report of missing PGx positions.
 
-To be noted, the chr7 variant is not used in PharmCAT and as such, was accordingly removed by the PharmCAT VCF preprocessor. 
+To be noted, the chr7 variant is not used in PharmCAT and as such, was accordingly removed by the PharmCAT VCF preprocessor.
 
 ```
-$ cat reference.Sample_1.vcf 
+$ cat reference.Sample_1.vcf
 
 ##fileformat=VCFv4.1
 ##FILTER=<ID=PASS,Description="All filters passed">
@@ -135,7 +136,7 @@ chr1	97079005	rs140114515	C	T	.	PASS	PX=DPYD	GT	0/0
 ### Case 2 - multi-sample VCF
 Imagine we have a VCF named *"test_2.vcf.gz"* that has two samples with different sample names from the case 1.
 ```
-$ gunzip -c test_2.vcf.gz 
+$ gunzip -c test_2.vcf.gz
 
 ##fileformat=VCFv4.1
 ##source=PharmCAT allele definitions
@@ -166,7 +167,7 @@ VCF preprocessor will return three (3) files in this test case.
 3. the third named *"pharmcat_ready_vcf.missing_pgx_var.vcf.gz"* as a report of missing PGx positions.
 
 ```
-$ cat reference.s1.vcf 
+$ cat reference.s1.vcf
 
 ##fileformat=VCFv4.1
 ##FILTER=<ID=PASS,Description="All filters passed">
@@ -181,7 +182,7 @@ chr10   94942205        rs1304490498    CAATGGAAAGA     C       .       PASS    
 chr13   48037825        rs777311140     C       CGCGG   .       PASS    PX=NUDT15     GT      1/0
 chr19   38499644        rs121918596     TGGA    T       .       PASS    PX=RYR1       GT      1/0
 
-$ cat reference.s2.vcf 
+$ cat reference.s2.vcf
 
 ##fileformat=VCFv4.1
 ##FILTER=<ID=PASS,Description="All filters passed">

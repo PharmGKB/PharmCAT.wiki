@@ -64,7 +64,7 @@ python3 PharmCAT_VCF_Preprocess.py \
 
 
 **Optional** input arguments or files
-* `--ref_pgx_vcf`  A sorted, compressed VCF of PGx core allele defining positions used by PharmCAT, by default, _"pharmcat_positions.vcf.bgz"_ under the current working directory. You can find this VCF in the *"preprocessor_<release_version>.tgz"* avaiable from the PharmCAT GitHub releases page.
+* `--ref_pgx_vcf`  A sorted, compressed VCF of PGx core allele defining positions used by PharmCAT, by default, _"pharmcat_positions.vcf.bgz"_ under the current working directory. You can find this VCF in the *"pharmcat_preprocessor-<release_version>.tar.gz"* avaiable from the PharmCAT GitHub releases page.
 * `--ref_seq`  The fasta file of [Genome Reference Consortium Human Build 38 patch release 13 (GRCh38.p13)](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39/). The fasta file has to be decompressed and indexed (.fai). These mandatory files will be automatically downloaded (~1GB) from the NIH FTP site to the current working directory if not provided by user (see **Notes** for details).
 * `--sample_file` The list of samples to be processed and prepared for PharmCAT. The file should contain one sample at a line.
 * `--path_to_bcftools`  Bcftools must be installed. This argument is optional if users can run bcftools directly using the command line `bcftools <commands>`. Alternatively, users can download and compile [bcftools](http://www.htslib.org/download/) and provide the path to the executable bcftools program as `/path/to/executable/bcftools`.

@@ -122,9 +122,10 @@ From the command line:
 
 Where:
 
-* __-c__ `<call_file>` = __required__, JSON result file from the `NamedAlleleMatcher`
-* __-o__ `<output_html>` = __required__, file path to write HTML result to
-* __-a__ `<outside_call_file>` = _optional_, gene call TSV file from an outside tool
+* __-p__ `<phenotyper-file>` = __required__, JSON result file from the `Phenotyper`
+* __-o__ `<output-file>` = __required__, file path to write HTML result to
+* __-j__ `<output-json>` = _optional_, file path to write JSOn data to
+* __-t__ `<title>` = _optional_, text to ad to the report title
 
 
 #### Custom Data

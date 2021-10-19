@@ -95,8 +95,8 @@ Then the results would be different:
 
 | Diplotype | Score     |
 | --------- | --------- |
-| *1/*2     | 4 + 1 = 6 |
-| *1/*3     | 4 + 1 = 6 |
+| *1/*2     | 4 + 1 = 5 |
+| *1/*3     | 4 + 1 = 5 |
 
 As such, _*1_/_*2_ and _*1_/_*3_ would be returned.
 

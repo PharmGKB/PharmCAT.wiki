@@ -59,8 +59,13 @@ python3 PharmCAT_VCF_Preprocess.py \
 ```
 
 **Mandatory** input argument:
-* `--input_vcf` or `--input_list`   An VCF file or a list of VCFs, respectively. The VCF can have >= 1 sample.
-  * For `--input_list`, the list of VCFs have to be sorted. Each line shows one VCF file location. The input VCF has to be a bgzip compressed VCF file ended with ".vcf.gz".
+* `--input_vcf` or `--input_list`
+    * `--input_vcf` - path to a single VCF file
+    * `--input_list` - path to file containing list of paths to VCF files (one per line), sorted by chromosome
+
+VCF files can have more than 1 sample.
+
+VCF files should be bgzip compressed, and if not, they will be automatically bgzipped.
 
 
 **Optional** input arguments or files

@@ -19,3 +19,12 @@ We want people to be 100% clear on how PharmCAT works and what happens with the 
 For one thing, we do not know what "wild type" is because it can vary based on your reference sequence. Did you convert it from GRCh37 to GRCh38? If so, the "wild types" from the two could have changed and your VCF would not provide any indications that this is the case.  Secondly, a missing entry can mean that the reference base was detected OR it can mean the base was not assayed or has no call.  We cannot distinguish between uncalled positions and reference in a VCF file. So we ask that you declare each required position for PharmCAT to be clear about the input.
   
 You have to decide on how accurate you want the data you provide to PharmCAT should be, especially if you're making any clinical decisions based on PharmCAT's results.  If you wish to make assumptions of your data, you are welcome to do so.  Instructions on how to do this can be found [here](Preparing-VCF-Files).
+
+
+## How can I get updates about PharmCAT?
+
+The PharmCAT project is managed in GitHub which has many features for people who want to stay aware of changes happening with PharmCAT.
+
+First, [sign up for a free GitHub account](https://github.com/).
+
+Second, go to the [PharmCAT repository](https://github.com/PharmGKB/PharmCAT), click the watch button, and [configure notifications in a way that works for you](https://docs.github.com/en/enterprise-cloud@latest/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications).

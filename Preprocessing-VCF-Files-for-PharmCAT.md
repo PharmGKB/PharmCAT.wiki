@@ -62,11 +62,28 @@ python3 PharmCAT_VCF_Preprocess.py \
 **Mandatory** input argument:
 * `--input_vcf` or `--input_list`
     * `--input_vcf` - path to a single VCF file
-    * `--input_list` - path to file containing list of paths to VCF files (one per line), sorted by chromosome position. All VCF files should have the same set of samples. This function is designed to help handle VCF files from large cohorts, such as UK Biobank.
+    * `--input_list` - path to file containing list of paths to VCF files (one per line), sorted by chromosome position. All VCF files must have the same set of samples.  Use this when data for a sample has been split among multiple files (e.g. VCF files from large cohorts, such as UK Biobank).
+      Example valid `input_list` file:
+      ```
+      chr1_set1.vcf
+      chr1_set2.vcf
+      chr2_set1.vcf
+      chr2_set2.vcf
+      ...
+      ```
+      Example invalid `input_list` file:
+      ```
+      chr3_set2.vcf
+      chr2_set2.vcf
+      chr1_set1.vcf
+      chr1_set2.vcf
+      ...
+      ```
 
 VCF files can have more than 1 sample.
 
 VCF files should be bgzip compressed, and if not, they will be automatically bgzipped.
+
 
 
 **Optional** input arguments or files
@@ -76,7 +93,7 @@ VCF files should be bgzip compressed, and if not, they will be automatically bgz
 * `--path_to_bcftools`  Bcftools must be installed. This argument is optional if users can run bcftools directly using the command line `bcftools <commands>`. Alternatively, users can download and compile [bcftools](http://www.htslib.org/download/) and provide the path to the executable bcftools program as `/path/to/executable/bcftools`.
 * `--path_to_tabix` Similar to bcftools, tabix must be installed. Tabix is a part of the [htslib](http://www.htslib.org/download/). If users cannot directly run tabix using the command line `tabix <commands>`, the alternative is to download and compile [htslib](http://www.htslib.org/download/) and provide the path to the executable tabix program as `/path/to/executable/tabix` which should be under the htslib program folder.
 * `--path_to_bgzip` Similar to tabix, bgzip must be installed. Bgzip is a part of the [htslib](http://www.htslib.org/download/). If users cannot directly run bgzip using the command line `bgzip <commands>`, the alternative is to download and compile [htslib](http://www.htslib.org/download/) and provide the path to the executable bgzip program as `/path/to/executable/bgzip` which should be under the htslib program folder.
-* `--output_folder`  Output a compressed PharmCAT VCF file to /path/to/output/pharmcat/vcf. The default is the current working directory.
+* `--output_folder`  Output a compressed PharmCAT VCF file to /path/to/output/pharmcat/vcf. The default is the parent directory of the input.
 * `--output_prefix`  Prefix of the output VCF files. Default is `pharmcat_ready_vcf`.
 * `--keep_intermediate_files` Providing this option will help you save useful intermediate files, for example, a normalized, multiallelic VCF named <input_prefix.pgx_regions.normalized.multiallelic.vcf.gz>, which will include all PGx regions from the first position to the last one in each chromosome as listed in the reference PGx VCF.
 

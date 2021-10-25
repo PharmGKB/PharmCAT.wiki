@@ -1,4 +1,4 @@
-### Can I use my consumer genetic testing data (23andMe / Ancestry.org / etc...) with PharmCAT?
+## Can I use my consumer genetic testing data (23andMe / Ancestry.org / etc...) with PharmCAT?
 
 [PharmCAT requires input genomic data to be in VCF format.](https://github.com/PharmGKB/PharmCAT/wiki/VCF-Requirements) If you can transform your data into valid VCF that meets the requirements outlined in PharmCAT documentation then you can run it. However, if you're not familiar with genomic data tools then this may be an extremely difficult task.
 
@@ -10,7 +10,7 @@ Regarding 23andMe in particular, some things to consider:
 2. As of May 2021, **[23andMe uses the GRCh37 assembly](https://customercare.23andme.com/hc/en-us/articles/212883767-Which-reference-genome-does-23andMe-use-)**. This means you will have to re-align your data to the GRCh38 assembly that PharmCAT uses.
 
 
-### Can PharmCAT treat missing positions as wild type?
+## Can PharmCAT treat missing positions as wild type?
 
 PharmCAT will not be supporting this.
 

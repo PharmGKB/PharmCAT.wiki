@@ -100,7 +100,7 @@ VCF files should be bgzip compressed, and if not, they will be automatically bgz
 * `--missing_to_ref` or `-0` for short. This option will add missing PGx positions to the output. Missing PGx positions are those whose genotypes are all missing "./." in every single sample. 
   * This option will not convert "./." to "0/0" if any other sample has non-missing genotype at this position as these missing calls are likely missing for good reasons.
   * This **SHOULD ONLY BE USED** if you are sure your data is reference at the missing positions
-    instead unreadable/uncallable at those positions. Running PharmCAT with positions as missing vs reference can lead to different results.
+    instead of unreadable/uncallable at those positions. Running PharmCAT with positions as missing vs reference can lead to different results.
 
 
 **Output**

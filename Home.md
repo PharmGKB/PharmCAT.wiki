@@ -11,6 +11,8 @@ PharmCAT requires [Java 14 or newer](https://adoptium.net/index.html?variant=ope
 
 * [VCF Requirements](VCF-Requirements)
 * [Preparing the VCF Files](Preparing-VCF-Files)
+* [Preprocessing VCF Files for PharmCAT](Preprocessing-VCF-Files-for-PharmCAT)
+* [PharmCAT in Docker](PharmCAT-in-Docker)
 * [NamedAlleleMatcher 101](NamedAlleleMatcher-101)
 * [NamedAlleleMatcher 201](NamedAlleleMatcher-201)
 

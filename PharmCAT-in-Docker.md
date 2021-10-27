@@ -48,7 +48,9 @@ vcf_preprocess_exceptions.py
 vcf_preprocess_utilities.py
 ```
 
-### Running the preprocessor
+### Running the VCF preprocessor
+
+Your VCF files needs to comply with [PharmCAT's requirements](VCF-Requirements).  PharmCAT has a [VCF preprocessor](Preprocessing-VCF-Files-for-PharmCAT) that will handle much of this for you.  Please consult the [preprocessor documention](Preprocessing-VCF-Files-for-PharmCAT) for details.
 
 ```commandline
 # docker run --rm -v /path/to/data:/pharmcat/data pgkb/pharmcat ./PharmCAT_VCF_Preprocess.py
@@ -72,3 +74,7 @@ After running the file `/path/to/data/sample.vcf` through the preprocessor, assu
 ```commandline
 # docker run --rm -v /path/to/data:/pharmcat/data pgkb/pharmcat ./pharmcat -vcf data/pharmcat_ready_vcf.SAMPLE1.vcf
 ```
+
+
+> The Docker image includes the `pharmcat` script, which is just a wrapper around the call to Java.
+> For details on using PharmCAT, please see the [Running PharmCAT](Running-PharmCAT#running)

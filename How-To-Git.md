@@ -1,9 +1,18 @@
+## Commit Messages
+
+PharmCAT uses the [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) convention.
+
+`feat`, `perf`, and `fix` commit types will get listed in the change log, so please include a scope when using those types. 
+
+
+## Git Conventions
+
 If you are working against the repo directly instead of using GitHub's pull requests, please use git rebase instead of git merge.
 
 Why not merge? A [comparison](https://www.atlassian.com/git/tutorials/merging-vs-rebasing/workflow-walkthrough) and some [horror stories](http://randyfay.com/node/89).
 
 
-## Show Me the Money
+### Show Me the Money
 
 This is a very brief outline of what you should do before pushing your commits to the repository.  If you just want to update to the latest from the repository, you can skip the last step.
 
@@ -35,8 +44,8 @@ If it says that you "can be fast-forwarded":
 
 ```
 > git status
-On branch master
-Your branch is behind 'origin/master' by 2 commits, and can be fast-forwarded.
+On branch main
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
   (use "git pull" to update your local branch)
 ...
 ```
@@ -47,8 +56,8 @@ Otherwise, if you've diverged:
 
 ```
 > git status
-On branch master
-Your branch and 'origin/master' have diverged,
+On branch main
+Your branch and 'origin/main' have diverged,
 and have 2 and 3 different commits each, respectively.
   (use "git pull" to merge the remote branch into yours)
 ...

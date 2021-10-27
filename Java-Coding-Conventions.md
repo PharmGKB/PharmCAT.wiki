@@ -54,7 +54,7 @@ Import order:
 
 ## Annotating Source Code
 
-Use javax.annotation's `@Nullable`/`@Nonnull` annotations directly in the source.
+Use Checker Framework's `@Nullable`/`@NonNull` annotations directly in the source.
 
 
 ## Logging

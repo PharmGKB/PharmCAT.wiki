@@ -97,13 +97,16 @@ VCF files should be bgzip compressed, and if not, they will be automatically bgz
 * `--output_folder`  Output a compressed PharmCAT VCF file to /path/to/output/pharmcat/vcf. The default is the parent directory of the input.
 * `--output_prefix`  Prefix of the output VCF files. Default is `pharmcat_ready_vcf`.
 * `--keep_intermediate_files` This option will help you save useful intermediate files, for example, a normalized, multiallelic VCF named <input_prefix.pgx_regions.normalized.multiallelic.vcf.gz>, which will include all PGx regions from the first position to the last one in each chromosome as listed in the reference PGx VCF.
-* `--missing_to_ref` or `-0` for short. This option will add missing PGx positions to the output. Note, the missing PGx positions are those whose genotypes are all missing "./." in every single sample. 
-  * This option will not convert "./." to "0/0" if any other sample has non-missing genotype at this position.
+* `--missing_to_ref` or `-0` for short. This option will add missing PGx positions to the output. Missing PGx positions are those whose genotypes are all missing "./." in every single sample. 
+  * This option will not convert "./." to "0/0" if any other sample has non-missing genotype at this position as these missing calls are likely missing for good reasons.
+  * This **SHOULD ONLY BE USED** if you are sure your data is reference at the missing positions
+    instead unreadable/uncallable at those positions. Running PharmCAT with positions as missing vs reference can lead to different results.
+
 
 **Output**
 1. `≥` 1 PharmCAT-ready VCF file(s), which will be named as "<output_prefix>_<sample_ID>.vcf", for example, `pharmcat_ready_vcf.sample_1.vcf`, `pharmcat_ready_vcf.sample_2.vcf`, etc.
 2. The report of missing PGx positions, which will be named as "<output_prefix>.missing_pgx_var.vcf.gz", for example `pharmcat_ready_vcf.missing_pgx_var.vcf.gz`. This file only reports positions that are missing in all samples. 
-   1. If ``--missing_to_ref`` is turned on, you can use this report to trace positions whose genotypes are missing in all samples ("./.") in the original input but have now been added into the output VCF(s) as reference ("0/0"). 
+   1. If `--missing_to_ref` is turned on, you can use this report to trace positions whose genotypes are missing in all samples ("./.") in the original input but have now been added into the output VCF(s) as reference ("0/0"). 
 
 ## Tutorial
 

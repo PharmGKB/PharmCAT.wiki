@@ -57,8 +57,7 @@ python3 PharmCAT_VCF_Preprocess.py \
 --output_folder /folder/to/output/vcf \
 --output_prefix pharmcat_ready_vcf_prefix \
 --keep_intermediate_files \
---missing_to_ref \
---phased
+--missing_to_ref
 ```
 
 **Mandatory** input argument:
@@ -86,9 +85,6 @@ VCF files can have more than 1 sample.
 
 VCF files should be bgzip compressed, and if not, they will be automatically bgzipped.
 
-VCF files are by default handled as unphased data. If the input is phased, use the `--phased` flag (or `-p` for short).
-
-
 
 **Optional** input arguments or files
 * `--ref_pgx_vcf`  A sorted, compressed VCF of PGx core allele defining positions used by PharmCAT, by default, _"pharmcat_positions.vcf.bgz"_ under the current working directory. You can find this VCF in the *"pharmcat_preprocessor-<release_version>.tar.gz"* avaiable from the PharmCAT GitHub releases page.
@@ -104,7 +100,6 @@ VCF files are by default handled as unphased data. If the input is phased, use t
   * This option will not convert "./." to "0/0" if any other sample has non-missing genotype at this position as these missing calls are likely missing for good reasons.
   * This **SHOULD ONLY BE USED** if you are sure your data is reference at the missing positions
     instead of unreadable/uncallable at those positions. Running PharmCAT with positions as missing vs reference can lead to different results.
-* `--phased` or `-p` for short. Supply this argument if the input VCF is phased.
 
 
 **Output**

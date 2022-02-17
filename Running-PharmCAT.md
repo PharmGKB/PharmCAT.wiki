@@ -40,7 +40,7 @@ Where:
 * __-vcf__ `<sample_file>` = __required__, sample VCF file (:warning: Please read [VCF requirements](VCF-Requirements))
 * __-o__ `<output_dir>` = __required__, diretory path to write result files to
 * __-f__ `<output_name>` = _optional_, a base filename to use for output files (e.g. `<output_name>.html`)
-* __-a__ `<outside_call_file>` = _optional_, gene call TSV file from the an outside tool (like Astrolabe)
+* __-a__ `<outside_call_file>` = _optional_, [gene call TSV file](Outside-Call-Format) from the an outside tool (like Astrolabe)
 * __-k__ = _optional_, keep the interim output files from the NamedAlleleMatcher
 * __-j__ = _optional_, flag to write reporter JSON data (will be `<output_name>.report.json`)
 * __-pj__ = _optional_, flag to write phenotyper JSON data (will be `<output_name>.phenotyper.json`)
@@ -106,7 +106,7 @@ Where:
 * __-vcf__ `<sample_file>` = sample VCF file
 * __-c__ `<call_file>` = JSON call data output from the NamedAlleleMatcher
 * __-f__ `<path_to_output_json>` = the path to an output JSON file
-* __-o__ `<path_to_outside_call>` = __optional__, a TSV of outside caller information
+* __-o__ `<path_to_outside_call>` = __optional__, [a TSV of outside caller information](Outside-Call-Format)
 
 
 ### Running the Reporter

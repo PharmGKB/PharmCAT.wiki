@@ -74,8 +74,8 @@ From the command line:
 Where:
 
 * __-vcf__ `<sample_file>` = __required__, sample VCF file
-* __-html__ `<html_file>` = __optional__, the HTML file to write the results to
-* __-json__ `<json_file>` = __optional__, the JSON file to write the results to
+* __-html__ `<html_file>` = _optional_, the HTML file to write the results to
+* __-json__ `<json_file>` = _optional_, the JSON file to write the results to
 
 
 #### Custom Data
@@ -89,24 +89,27 @@ PharmCAT includes the raw data it relies on.  However, you can change this by us
 
 The Phenotyper will take match or call data and return function and phenotype information for them.
 
-There are two ways to run this. First option, you can run directly with VCF sample data:
+There are two ways to run the Phenotyper. You need to either supply input VCF sample data or JSON output call file from 
+the NamedAlleleMatcher.
+
+First option, you can run directly with VCF sample data:
 
 ```commandline
-> java -cp <path_to_pharmcat_jar_file> org.pharmgkb.pharmcat.phenotype.Phenotyper -vcf <vcf_file> -f <path_to_output_json>
+> java -cp <path_to_pharmcat_jar_file> org.pharmgkb.pharmcat.phenotype.Phenotyper -vcf <vcf_file> -f <path_to_output_json_file> -o <path_to_outside_call>
 ```
 
-Second option, you can run with output from the NamedAlleleMatcher:
+Second option, you can run with JSON output from the NamedAlleleMatcher:
 
 ```commandline
-> java -cp <path_to_pharmcat_jar_file> org.pharmgkb.pharmcat.phenotype.Phenotyper -c <call_file> -f <path_to_output_json>
+> java -cp <path_to_pharmcat_jar_file> org.pharmgkb.pharmcat.phenotype.Phenotyper -c <call_file> -f <path_to_output_json> -o <path_to_outside_call>
 ```
 
 Where:
 
-* __-vcf__ `<sample_file>` = sample VCF file
-* __-c__ `<call_file>` = JSON call data output from the NamedAlleleMatcher
-* __-f__ `<path_to_output_json>` = the path to an output JSON file
-* __-o__ `<path_to_outside_call>` = __optional__, [a TSV of outside caller information](Outside-Call-Format)
+* __-vcf__ `<sample_file>` = __required if -c not present__, sample VCF file
+* __-c__ `<call_file>` = __required if -vcf not present__, JSON call data output from the NamedAlleleMatcher
+* __-f__ `<path_to_output_json_file>` = __required__, the path to write JSON results of the phenotyper to
+* __-o__ `<path_to_outside_call>` = _optional_, [a TSV of outside caller information](Outside-Call-Format)
 
 
 ### Running the Reporter
@@ -117,14 +120,14 @@ are compiled into JSON and HTML reports.
 From the command line:
 
 ```commandline
-> java -cp <path_to_pharmcat_jar_file> org.pharmgkb.pharmcat.reporter.Reporter -c <call_file> -a <outside_call_file> -o <output_html>
+> java -cp <path_to_pharmcat_jar_file> org.pharmgkb.pharmcat.reporter.Reporter -p <phenotyper_json_file> -o <output_html> -j -t "Report title goes here"
 ```
 
 Where:
 
 * __-p__ `<phenotyper-file>` = __required__, JSON result file from the `Phenotyper`
 * __-o__ `<output-file>` = __required__, file path to write HTML result to
-* __-j__ `<output-json>` = _optional_, file path to write JSOn data to
+* __-j__ `<output-json>` = _optional_, file path to write JSON data to
 * __-t__ `<title>` = _optional_, text to ad to the report title
 
 

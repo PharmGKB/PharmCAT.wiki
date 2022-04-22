@@ -2,7 +2,18 @@
 
 PharmCAT uses the [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) convention.
 
-`feat`, `perf`, and `fix` commit types will get listed in the change log, so please include a scope when using those types. 
+`feat`, `perf`, and `fix` commit types will get listed in the change log, so please include a scope when using those types.
+
+Scopes:
+
+* data
+* datamanager
+* preprocessor
+* namedallelematcher
+* reporter
+* docker
+* website
+
 
 
 ## Git Conventions

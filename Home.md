@@ -1,15 +1,12 @@
-## Running PharmCAT
+This wiki is meant for PharmCAT developers.
 
-For inforamtion on running PharmCAT, check out the [Using PharmCAT page](https://pharmcat.org/technical-docs/) on
+If you are a PharmCAT user, your best starting point is the [PharmCAT website](https://pharmcat.org).
+
+> Want to run PharmCAT?  Check out the [Using PharmCAT page](https://pharmcat.org/technical-docs/) on
 [PharmCAT.org](https://pharmcat.org).
 
 
 ## Contributing
-
-PharmCAT requires [Java 14 or newer](https://adoptium.net/index.html?variant=openjdk17&jvmVariant=hotspot) to compile.
-
-This wiki is only applicable to those wanting to contribute to the PharmCAT codebase. If you want to want other
-information go check out [PharmCAT.org](https://pharmcat.org).
 
 * [Tooling](Tooling)
 * [Java Coding Conventions](Java-Coding-Conventions)

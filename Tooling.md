@@ -13,7 +13,7 @@ We are agnostic about the tools you use, but here are some tips on getting start
 After checking out the project, on the command line, run:
 
 ```commandline
-> ./gradlew eclipse
+# ./gradlew eclipse
 ```
 
 This will generate the Eclipse project files for you.

@@ -12,6 +12,7 @@ If you are a PharmCAT user, your best starting point is the [PharmCAT website](h
 * [Java Coding Conventions](Java-Coding-Conventions)
 * [How to Git](How-To-Git)
 * [Building PharmCAT](Building-PharmCAT)
+* [Testing](Testing)
 
 Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
 

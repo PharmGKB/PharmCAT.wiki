@@ -2,9 +2,24 @@ This will deploy a prototype of the PharmCAT website using the "surge" service. 
 
 ## Prerequisites
 
+### Locally
+
 - PharmCAT repo checkout
 - Ruby runtime
 - [surge CLI](https://surge.sh/help/getting-started-with-surge)
+
+
+### With Docker
+
+- create Jekyll Docker
+```commandline
+# make jekyllDocker
+```
+- run Jekyll Docker
+```commandline
+# make jekyll
+```
+
 
 ## Directions
 

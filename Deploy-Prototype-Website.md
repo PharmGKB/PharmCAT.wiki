@@ -11,14 +11,10 @@ If you plan on running things directly:
 
 If you plan on running with Docker:
 
-- create Jekyll Docker
-```console
-# make jekyllDocker
-```
-- run Jekyll Docker (runs Docker in interactive mode and allow you to run the commands below.  To exit interactive mode, just type `exit`)
-```console
-# make jekyll
-```
+- create Jekyll Docker image: `make jekyllDocker`
+- run Jekyll Docker in interactive mode: `make jekyll` 
+
+  This allows you to run the commands below.  To exit interactive mode, just type `exit`.
 
 
 ## Directions

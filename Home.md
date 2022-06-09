@@ -2,7 +2,7 @@ This wiki is meant for PharmCAT developers.
 
 If you are a PharmCAT user, your best starting point is the [PharmCAT website](https://pharmcat.org).
 
-> Want to run PharmCAT?  Check out the [Using PharmCAT page](https://pharmcat.org/technical-docs/) on
+> Want to run PharmCAT?  Check out the [Using PharmCAT page](https://pharmcat.org/using/) on
 [PharmCAT.org](https://pharmcat.org).
 
 

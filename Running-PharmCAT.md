@@ -1,1 +1,1 @@
-This page has moved to [PharmCAT.org](https://pharmcat.org/technical-docs/)
+This page has moved to [PharmCAT.org](https://pharmcat.org/using/)

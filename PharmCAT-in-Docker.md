@@ -1,1 +1,1 @@
-This page has moved to [PharmCAT.org](https://pharmcat.org/technical-docs/docker)
+This page has moved to [PharmCAT.org](https://pharmcat.org/using/docker)

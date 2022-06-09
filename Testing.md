@@ -2,7 +2,7 @@
 
 TL;DR:
 
-```commandline
+```console
 # make exactVcfTests
 ```
 
@@ -46,7 +46,7 @@ To simplify testing, use one of these make targets:
 
 For example:
 
-```commandline
+```console
 # make exactVcfTests
 # make exactVcfMissingTests
 ```

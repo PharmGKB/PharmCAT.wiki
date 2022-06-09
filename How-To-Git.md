@@ -36,14 +36,14 @@ This is a very brief outline of what you should do before pushing your commits t
 
 Breaking it down:
 
-```commandline
+```console
 # git fetch
 ```
 
 This gets the latest changes from the repository.
 
 
-```commandline
+```console
 # git status
 ```
 
@@ -53,7 +53,7 @@ If there are no changes, you can skip directly to `git push`.
 
 If it says that you "can be fast-forwarded":
 
-```commandline
+```console
 # git status
 On branch main
 Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
@@ -65,7 +65,7 @@ Then you can update with `git pull`.
 
 Otherwise, if you've diverged:
 
-```commandline
+```console
 # git status
 On branch main
 Your branch and 'origin/main' have diverged,
@@ -78,13 +78,13 @@ Then you can update with `git pull --rebase`.
 
 If you have local changes, you will need to [stash](http://code.tutsplus.com/tutorials/quick-tip-leveraging-the-power-of-git-stash--cms-22988) your changes first:
 
-```commandline
+```console
 # git stash
 ```
 
 And once you're done, recover your changes:
 
-```commandline
+```console
 # git stash pop
 ```
 

@@ -1,22 +1,22 @@
-This will deploy a prototype of the PharmCAT website using the "surge" service. These prototypes will be published to public URLs so they can be shared with anybody.
+This will deploy a prototype of the PharmCAT website using the [surge](https://surge.sh/) service. This prototype will be published to public a URL so they can be shared with anybody.
 
 ## Prerequisites
 
-### Locally
+First, checkout the PharmCAT repo.
 
-- PharmCAT repo checkout
-- Ruby runtime
-- [surge CLI](https://surge.sh/help/getting-started-with-surge)
+If you plan on running things directly: 
 
+- Install Ruby runtime
+- Install [surge CLI](https://surge.sh/help/getting-started-with-surge)
 
-### With Docker
+If you plan on running with Docker:
 
 - create Jekyll Docker
-```commandline
+```console
 # make jekyllDocker
 ```
-- run Jekyll Docker
-```commandline
+- run Jekyll Docker (runs Docker in interactive mode and allow you to run the commands below.  To exit interactive mode, just type `exit`)
+```console
 # make jekyll
 ```
 

@@ -22,6 +22,8 @@ If you plan on running with Docker:
 1. Starting from the PharmCAT directory
 2. `cd docs`
 3. `make setup` (only needs to be run once)
-4. `make prototype`
-5. Surge will prompt you with a proposed URL, hit enter to accept or modify it and hit enter
+4. `make build`
+5. `surge _site --domain <subdomain>.surge.sh`
+    * choose a `subdomain` of your choice (e.g. `<your_userid>-pcat.surge.sh`)
+    * follow prompts to sign in to surge
 6. Prototype published, go to the URL from the previous step to view it

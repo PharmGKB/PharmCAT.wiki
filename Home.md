@@ -14,6 +14,7 @@ If you are a PharmCAT user, your best starting point is the [PharmCAT website](h
 * [Building PharmCAT](Building-PharmCAT)
 * [Testing](Testing)
 * [Deploy Prototype Website](Deploy-Prototype-Website)
+* [Releasing PharmCAT](Releasing-PharmCAT)
 
 Join us in the [PharmCAT Slack](https://pharmcat.slack.com/).
 

@@ -52,21 +52,8 @@ The `make docker` is only necessary to pick up any updates to the preprocessor. 
 
 After updating the data, run all tests.
 
-#### Commiting the data
+#### Committing the data
 
 If there are no errors, commit all updated files (this will potentially include updates to test metadata).  Make sure to include the updated data versions in the commit message.
 
 Also upload the zipped test data to [Box](https://stanfordmedicine.app.box.com/folder/135719578512).
-
-
-### Releasing
-
-To create a new release of PharmCAT:
-
-```console
-# yarn release
-# git push
-# git checkout main
-# git rebase origin/development
-# git push
-```

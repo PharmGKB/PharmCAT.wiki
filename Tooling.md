@@ -1,10 +1,8 @@
 We are agnostic about the tools you use, but here are some tips on getting started with common tools:
 
-
 * [Eclipse](#eclipse)
 * [IntelliJ IDEA](#intellij-idea)
-
-
+ 
 
 ## Eclipse
 

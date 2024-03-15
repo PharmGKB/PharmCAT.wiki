@@ -3,7 +3,7 @@ If you have a Mac, you may have an older version.
 If you have Homebrew installed, you can update make with:
 
 ```console
-# brew install make
+brew install make
 ```
 
 If not, please Google for instructions on how to install it via Xcode.
@@ -15,13 +15,14 @@ If not, please Google for instructions on how to install it via Xcode.
 To test the Preprocessor, make sure you've installed the required modules:
 
 ```console
-# pip3 install -r preprocessor/tests/requirements.txt
+pip3 install -r preprocessor/requirements.txt
+pip3 install -r preprocessor/tests/requirements.txt
 ```
 
 Then run:
 
 ```console
-# make test-preprocessor
+make test-preprocessor
 ```
 
 
@@ -30,7 +31,7 @@ Then run:
 TL;DR:
 
 ```console
-# make exactVcfTests
+make exactVcfTests
 ```
 
 ### Generating VCFs to Test
@@ -74,6 +75,6 @@ To simplify testing, use one of these make targets:
 For example:
 
 ```console
-# make exactVcfTests
-# make exactVcfMissingTests
+make exactVcfTests
+make exactVcfMissingTests
 ```

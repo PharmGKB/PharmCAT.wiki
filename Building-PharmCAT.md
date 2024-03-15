@@ -5,6 +5,14 @@ This page is meant for people interested in developing PharmCAT.  If you only wa
 
 * [Java 17](https://adoptium.net/) or later - to compile PharmCAT
 * [Docker](https://www.docker.com/products/personal/)  - to update data
+* [make](https://www.gnu.org/software/make/) >= 3.82
+
+ 
+Mac users: you may have an older version of make. If you have Homebrew installed, you can update make with:
+
+```console
+# brew install make
+```
 
 
 ## Building PharmCAT

@@ -1,3 +1,15 @@
+PharmCAT's requires make >= 3.82.
+If you have a Mac, you may have an older version.
+If you have Homebrew installed, you can update make with:
+
+```console
+# brew install make
+```
+
+If not, please Google for instructions on how to install it via Xcode.
+
+
+
 ## Preprocessor Testing
 
 To test the Preprocessor, make sure you've installed the required modules:
@@ -11,17 +23,6 @@ Then run:
 ```console
 # make test-preprocessor
 ```
-
-Note that PharmCAT's Makefile requires make >= 3.82.
-If you have a Mac, you may have an older version and the command above will fail.
-If you have Homebrew installed, you can update make with:
-
-```console
-# brew install make
-```
-
-If not, please Google for instructions on how to install it via Xcode.
-
 
 
 ## Auto-Generated VCF Testing

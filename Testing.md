@@ -15,7 +15,7 @@ If not, please Google for instructions on how to install it via Xcode.
 To test the Preprocessor, make sure you've installed the required modules:
 
 ```console
-# pip3 install -r preprocessor/test/requirements.txt
+# pip3 install -r preprocessor/tests/requirements.txt
 ```
 
 Then run:

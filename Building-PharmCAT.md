@@ -25,6 +25,19 @@ To build the PharmCAT jar that contains all dependencies:
 
 This will put a new JAR file in the `build/libs` directory with the current version number in the filename.
 
+Alternatively, to build a local PharmCAT Docker image, run the following under the main PharmCAT folder
+
+```console
+# make docker
+```
+
+If you are using a laptop with Apple M1 chip or any CPU with ARM architecture, you need to use the following line in the Dockerfile.
+
+```console
+# FROM --platform=linux/amd64 python:3.10
+```
+
+Many Python packages have yet to adopt the ARM CPU architecture. For example, you will run into varying errors when building a docker image with the python wheel package. See [this page for solutions](https://pythonspeed.com/articles/docker-build-problems-mac/).
 
 ## Testing PharmCAT
 

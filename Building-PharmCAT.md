@@ -31,7 +31,7 @@ Alternatively, to build a local PharmCAT Docker image, run the following under t
 # make docker
 ```
 
-> :warning: If you are using a laptop with Apple M1 chip or any CPU with ARM architecture, you will need to set the
+> :warning: PharmCAT docker images support CPU with ARM or AMD architectures from v2.12.0 forward. If you use a PharmCAT docker image of previous releases and have a laptop with an Apple Silicon chip or any CPU with ARM architecture, you will need to set the
 `PHARMCAT_DOCKER_PLATFORM` environment variable to `linux/arm64`.
 >
 > Many Python packages have yet to adopt the ARM CPU architecture. For example, you will run into varying errors when building a docker image with the python wheel package. See [this page for details and possible solutions](https://pythonspeed.com/articles/docker-build-problems-mac/).
@@ -67,7 +67,7 @@ These tests will also zip up all test data and results for analysis.
 
 ## Updating Data
 
-This step requires Docker.  See warning above regarding using Docker on Apple M1 hardware.
+This step requires Docker.
 
 To update the data PharmCAT relies on:
 

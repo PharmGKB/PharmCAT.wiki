@@ -1,1 +1,1 @@
-This page has moved to [PharmCAT.org](https://pharmcat.org/specifications/VCF-Requirements/)
+This page has moved to [PharmCAT.org](https://pharmcat.org/using/VCF-Requirements/)

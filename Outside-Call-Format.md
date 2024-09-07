@@ -1,1 +1,1 @@
-This page has moved to [PharmCAT.org](https://pharmcat.org/specifications/Outside-Call-Format/)
+This page has moved to [PharmCAT.org](https://pharmcat.org/using/Outside-Call-Format/)
